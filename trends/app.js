@@ -1,8 +1,8 @@
 /* Прототип раздела «Тренды» Sindikat: каталог /trends/ и страницы /trends/<slug>/.
    Данные — заглушка; ролики — примеры трендов syntx, stiva и media.io (assets/stiva, assets/ext);
    в assets/trends — только заготовки «ваших фото». Генерация имитируется. */
-const A = '/sindikat-admin-prototype/assets/trends/';
-const COIN = '/sindikat-admin-prototype/assets/brand/coin.svg';
+const A = '/sindikat-prototypes/assets/trends/';
+const COIN = '/sindikat-prototypes/assets/brand/coin.svg';
 const LANDING = new Set(['bez-nazvaniia', 'bez-nazvaniia-1', 'bez-nazvaniia-2', 'bez-nazvaniia1', 'bez-nazvaniia2', 'bez-nazvaniia3', 'bez-nazvaniia4',
   'bez-nazvaniia5', 'bez-nazvaniia6', 'bez-nazvaniia7', 'bez-nazvaniia8', '18262', 'seedance-card-4s', 'kling-card-4s', 'google-veo-card-4s']);
 const posterOf = (b) => A + b + (LANDING.has(b) ? '.poster.webp' : '.webp');
@@ -15,108 +15,108 @@ const CATS = ['Все', 'Новое', 'Новогоднее', 'Праздник�
 /* Герой — кого ИИ нашёл в ролике: kind — что пользователь загружает вместо него;
    img — готовый кадр героя, иначе p и z — где герой в кадре (для превью-вырезки); hint — кого заменяет. */
 const T = [
-  { id: 'zvenit-yanvarskaya-vyuga', title: 'Звенит январская вьюга', type: 'video', cat: 'Новогоднее', media: 'zvenit', src: '/sindikat-admin-prototype/assets/stiva/example.mp4', posterSrc: '/sindikat-admin-prototype/assets/stiva/poster.webp',
+  { id: 'zvenit-yanvarskaya-vyuga', title: 'Звенит январская вьюга', type: 'video', cat: 'Новогоднее', media: 'zvenit', src: '/sindikat-prototypes/assets/stiva/example.mp4', posterSrc: '/sindikat-prototypes/assets/stiva/poster.webp',
     ar: '9:16', arn: 9 / 16, cost: 56, model: 'WAN 3.0', dur: '14 с', res: '720p', audio: true,
     chars: [
-      { nm: 'Барабанщик', kind: 'person', img: '/sindikat-admin-prototype/assets/stiva/green-character.webp', hint: 'В тёмных очках, с круглым барабаном' },
-      { nm: 'Аккордеонист', kind: 'person', img: '/sindikat-admin-prototype/assets/stiva/red-character.webp', hint: 'С чёрным аккордеоном' },
+      { nm: 'Барабанщик', kind: 'person', img: '/sindikat-prototypes/assets/stiva/green-character.webp', hint: 'В тёмных очках, с круглым барабаном' },
+      { nm: 'Аккордеонист', kind: 'person', img: '/sindikat-prototypes/assets/stiva/red-character.webp', hint: 'С чёрным аккордеоном' },
     ] },
-  { id: 'street-meetup', title: 'Уличная встреча', type: 'video', cat: 'Кино', media: 'street-meetup', src: '/sindikat-admin-prototype/assets/ext/street-meetup/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/street-meetup/poster.webp',
+  { id: 'street-meetup', title: 'Уличная встреча', type: 'video', cat: 'Кино', media: 'street-meetup', src: '/sindikat-prototypes/assets/ext/street-meetup/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/street-meetup/poster.webp',
     ar: '4:3', arn: 4 / 3, cost: 60, model: 'Seedance 2.5 Pro', dur: '14 с', res: '720p', audio: true,
     chars: [
-      { nm: 'Ведущий с камерой', kind: 'person', hint: 'Слева в кадре, весь ролик', img: '/sindikat-admin-prototype/assets/ext/street-meetup/frame-4.jpg', p: '22% 30%', z: '300%' },
-      { nm: 'Старец', kind: 'person', hint: 'Справа от ведущего, с 3-й секунды', img: '/sindikat-admin-prototype/assets/ext/street-meetup/frame-4.jpg', p: '70% 34%', z: '300%' },
-      { nm: 'Парень в очках', kind: 'person', hint: 'Справа с краю, с 5-й по 8-ю секунду', img: '/sindikat-admin-prototype/assets/ext/street-meetup/frame-6.8.jpg', p: '78% 34%', z: '330%' },
+      { nm: 'Ведущий с камерой', kind: 'person', hint: 'Слева в кадре, весь ролик', img: '/sindikat-prototypes/assets/ext/street-meetup/frame-4.jpg', p: '22% 30%', z: '300%' },
+      { nm: 'Старец', kind: 'person', hint: 'Справа от ведущего, с 3-й секунды', img: '/sindikat-prototypes/assets/ext/street-meetup/frame-4.jpg', p: '70% 34%', z: '300%' },
+      { nm: 'Парень в очках', kind: 'person', hint: 'Справа с краю, с 5-й по 8-ю секунду', img: '/sindikat-prototypes/assets/ext/street-meetup/frame-6.8.jpg', p: '78% 34%', z: '330%' },
     ] },
-  { id: 'moi-slezy', title: 'Мои слёзы', type: 'video', cat: 'Новое', media: 'moi-slezy', src: '/sindikat-admin-prototype/assets/ext/moi-slezy/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/moi-slezy/poster.webp',
+  { id: 'moi-slezy', title: 'Мои слёзы', type: 'video', cat: 'Новое', media: 'moi-slezy', src: '/sindikat-prototypes/assets/ext/moi-slezy/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/moi-slezy/poster.webp',
     ar: '9:16', arn: 9 / 16, cost: 48, model: 'WAN 3.0 Prime', dur: '13 с', res: '480p', audio: true,
     chars: [
-      { nm: 'Девушка справа', kind: 'person', hint: 'Ниже в кадре, появляется первой', img: '/sindikat-admin-prototype/assets/ext/moi-slezy/hero-1.webp', p: '50% 50%', z: 'cover' },
-      { nm: 'Мужчина слева', kind: 'person', hint: 'Выше в кадре, появляется вторым', img: '/sindikat-admin-prototype/assets/ext/moi-slezy/hero-2.webp', p: '50% 50%', z: 'cover' },
+      { nm: 'Девушка справа', kind: 'person', hint: 'Ниже в кадре, появляется первой', img: '/sindikat-prototypes/assets/ext/moi-slezy/hero-1.webp', p: '50% 50%', z: 'cover' },
+      { nm: 'Мужчина слева', kind: 'person', hint: 'Выше в кадре, появляется вторым', img: '/sindikat-prototypes/assets/ext/moi-slezy/hero-2.webp', p: '50% 50%', z: 'cover' },
     ] },
-  { id: 'tri-metra-nad-urovnem-neba', title: 'Три метра над уровнем неба', type: 'video', cat: 'Кино', media: 'tri-metra-nad-urovnem-neba', src: '/sindikat-admin-prototype/assets/ext/tri-metra-nad-urovnem-neba/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/tri-metra-nad-urovnem-neba/poster.webp',
+  { id: 'tri-metra-nad-urovnem-neba', title: 'Три метра над уровнем неба', type: 'video', cat: 'Кино', media: 'tri-metra-nad-urovnem-neba', src: '/sindikat-prototypes/assets/ext/tri-metra-nad-urovnem-neba/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/tri-metra-nad-urovnem-neba/poster.webp',
     ar: '9:16', arn: 9 / 16, cost: 56, model: 'WAN 3.0', dur: '15 с', res: '720p', audio: true,
     chars: [
-      { nm: 'На балконе', kind: 'person', hint: 'Герой у перил', img: '/sindikat-admin-prototype/assets/ext/tri-metra-nad-urovnem-neba/hero-1.webp', p: '50% 50%', z: 'cover' },
-      { nm: 'На танцполе', kind: 'person', hint: 'Герой под прожектором', img: '/sindikat-admin-prototype/assets/ext/tri-metra-nad-urovnem-neba/hero-2.webp', p: '50% 50%', z: 'cover' },
+      { nm: 'На балконе', kind: 'person', hint: 'Герой у перил', img: '/sindikat-prototypes/assets/ext/tri-metra-nad-urovnem-neba/hero-1.webp', p: '50% 50%', z: 'cover' },
+      { nm: 'На танцполе', kind: 'person', hint: 'Герой под прожектором', img: '/sindikat-prototypes/assets/ext/tri-metra-nad-urovnem-neba/hero-2.webp', p: '50% 50%', z: 'cover' },
     ] },
-  { id: 'console-out-window', title: 'Приставку — в окно', type: 'video', cat: 'Новое', media: 'console-out-window', src: '/sindikat-admin-prototype/assets/ext/console-out-window/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/console-out-window/poster.webp',
+  { id: 'console-out-window', title: 'Приставку — в окно', type: 'video', cat: 'Новое', media: 'console-out-window', src: '/sindikat-prototypes/assets/ext/console-out-window/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/console-out-window/poster.webp',
     ar: '9:16', arn: 9 / 16, cost: 52, model: 'WAN 3.0', dur: '14 с', res: '720p', audio: true,
     chars: [
       { nm: 'Девушка с приставкой', kind: 'person', hint: 'В центре, поднимает приставку', p: '57% 37%', z: '340%' },
       { nm: 'Парень', kind: 'person', hint: 'Слева от неё', p: '37% 39%', z: '340%' },
     ] },
-  { id: 'no-rules', title: 'Без правил', type: 'video', cat: 'Танцы', media: 'no-rules', src: '/sindikat-admin-prototype/assets/ext/no-rules/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/no-rules/poster.webp',
+  { id: 'no-rules', title: 'Без правил', type: 'video', cat: 'Танцы', media: 'no-rules', src: '/sindikat-prototypes/assets/ext/no-rules/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/no-rules/poster.webp',
     ar: '16:9', arn: 16 / 9, cost: 64, model: 'Seedance 2.5 Pro', dur: '22 с', res: '480p', audio: true,
     chars: [
       { nm: 'Парень в пуховике', kind: 'person', hint: 'Впереди, в чёрном пуховике', p: '68% 28%', z: '330%' },
       { nm: 'Девушка', kind: 'person', hint: 'Позади, со светлыми волосами', p: '41% 30%', z: '420%' },
     ] },
-  { id: 'snow-drift-run', title: 'Дрифт по снегу', type: 'video', cat: 'Новое', media: 'snow-drift-run', src: '/sindikat-admin-prototype/assets/ext/snow-drift-run/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/snow-drift-run/poster.webp',
+  { id: 'snow-drift-run', title: 'Дрифт по снегу', type: 'video', cat: 'Новое', media: 'snow-drift-run', src: '/sindikat-prototypes/assets/ext/snow-drift-run/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/snow-drift-run/poster.webp',
     ar: '16:9', arn: 16 / 9, cost: 40, model: 'WAN 3.0', dur: '13 с', res: '720p', audio: false,
     chars: [
       { nm: 'Автомобиль', kind: 'car', hint: 'Единственная машина на льду', p: '62% 62%', z: '240%' },
     ] },
-  { id: 'frosty-dance-crew', title: 'Танцы на морозе', type: 'video', cat: 'Танцы', media: 'frosty-dance-crew', src: '/sindikat-admin-prototype/assets/ext/frosty-dance-crew/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/frosty-dance-crew/poster.webp',
+  { id: 'frosty-dance-crew', title: 'Танцы на морозе', type: 'video', cat: 'Танцы', media: 'frosty-dance-crew', src: '/sindikat-prototypes/assets/ext/frosty-dance-crew/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/frosty-dance-crew/poster.webp',
     ar: '4:3', arn: 4 / 3, cost: 60, model: 'Seedance 2.5 Pro', dur: '14 с', res: '720p', audio: true,
     chars: [
-      { nm: 'Девушка в красной куртке', kind: 'person', hint: 'Впереди, с двумя пучками', img: '/sindikat-admin-prototype/assets/ext/frosty-dance-crew/hero-1.jpg' },
-      { nm: 'Фигура в маске', kind: 'person', hint: 'В тёмном костюме, слева', img: '/sindikat-admin-prototype/assets/ext/frosty-dance-crew/hero-2.jpg' },
-      { nm: 'Дед в очках', kind: 'person', hint: 'Седая борода, справа', img: '/sindikat-admin-prototype/assets/ext/frosty-dance-crew/hero-3.jpg' },
+      { nm: 'Девушка в красной куртке', kind: 'person', hint: 'Впереди, с двумя пучками', img: '/sindikat-prototypes/assets/ext/frosty-dance-crew/hero-1.jpg' },
+      { nm: 'Фигура в маске', kind: 'person', hint: 'В тёмном костюме, слева', img: '/sindikat-prototypes/assets/ext/frosty-dance-crew/hero-2.jpg' },
+      { nm: 'Дед в очках', kind: 'person', hint: 'Седая борода, справа', img: '/sindikat-prototypes/assets/ext/frosty-dance-crew/hero-3.jpg' },
     ] },
-  { id: 'zombie-wife', title: 'Жена-зомби', type: 'video', cat: 'Кино', media: 'zombie-wife', src: '/sindikat-admin-prototype/assets/ext/zombie-wife/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/zombie-wife/poster.webp',
+  { id: 'zombie-wife', title: 'Жена-зомби', type: 'video', cat: 'Кино', media: 'zombie-wife', src: '/sindikat-prototypes/assets/ext/zombie-wife/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/zombie-wife/poster.webp',
     ar: '16:9', arn: 16 / 9, cost: 72, model: 'Seedance 2.5 Pro', dur: '25 с', res: '480p', audio: true,
     chars: [
-      { nm: 'Охотник', kind: 'person', hint: 'Единственный мужчина в ролике', img: '/sindikat-admin-prototype/assets/ext/zombie-wife/hero-1.jpg' },
-      { nm: 'Девушка-зомби', kind: 'person', hint: 'В начале, у дерева', img: '/sindikat-admin-prototype/assets/ext/zombie-wife/hero-2.jpg' },
-      { nm: 'Она же после превращения', kind: 'person', hint: 'Во второй половине ролика', img: '/sindikat-admin-prototype/assets/ext/zombie-wife/hero-3.jpg' },
+      { nm: 'Охотник', kind: 'person', hint: 'Единственный мужчина в ролике', img: '/sindikat-prototypes/assets/ext/zombie-wife/hero-1.jpg' },
+      { nm: 'Девушка-зомби', kind: 'person', hint: 'В начале, у дерева', img: '/sindikat-prototypes/assets/ext/zombie-wife/hero-2.jpg' },
+      { nm: 'Она же после превращения', kind: 'person', hint: 'Во второй половине ролика', img: '/sindikat-prototypes/assets/ext/zombie-wife/hero-3.jpg' },
     ] },
-  { id: 'cake-in-the-fridge', title: 'Торт в холодильнике', type: 'video', cat: 'Праздники', media: 'cake-in-the-fridge', src: '/sindikat-admin-prototype/assets/ext/cake-in-the-fridge/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/cake-in-the-fridge/poster.webp',
+  { id: 'cake-in-the-fridge', title: 'Торт в холодильнике', type: 'video', cat: 'Праздники', media: 'cake-in-the-fridge', src: '/sindikat-prototypes/assets/ext/cake-in-the-fridge/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/cake-in-the-fridge/poster.webp',
     ar: '9:16', arn: 9 / 16, cost: 48, model: 'Seedance 2.5 Pro', dur: '17 с', res: '720p', audio: false,
     chars: [
-      { nm: 'Девушка у холодильника', kind: 'person', hint: 'Сначала в полотенце, потом в образе', img: '/sindikat-admin-prototype/assets/ext/cake-in-the-fridge/hero-1.jpg' },
+      { nm: 'Девушка у холодильника', kind: 'person', hint: 'Сначала в полотенце, потом в образе', img: '/sindikat-prototypes/assets/ext/cake-in-the-fridge/hero-1.jpg' },
     ] },
-  { id: 'flaming-candle-blowout', title: 'Огненные свечи', type: 'video', cat: 'Праздники', media: 'flaming-candle-blowout', src: '/sindikat-admin-prototype/assets/ext/flaming-candle-blowout/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/flaming-candle-blowout/poster.webp',
+  { id: 'flaming-candle-blowout', title: 'Огненные свечи', type: 'video', cat: 'Праздники', media: 'flaming-candle-blowout', src: '/sindikat-prototypes/assets/ext/flaming-candle-blowout/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/flaming-candle-blowout/poster.webp',
     ar: '9:16', arn: 9 / 16, cost: 36, model: 'WAN 3.0', dur: '8 с', res: '720p', audio: true,
     chars: [
-      { nm: 'Именинник', kind: 'person', hint: 'На скамейке, в чёрном', img: '/sindikat-admin-prototype/assets/ext/flaming-candle-blowout/hero-1.jpg' },
-      { nm: 'Торт', kind: 'object', hint: 'Высокий белый торт со свечами', img: '/sindikat-admin-prototype/assets/ext/flaming-candle-blowout/hero-2.jpg' },
+      { nm: 'Именинник', kind: 'person', hint: 'На скамейке, в чёрном', img: '/sindikat-prototypes/assets/ext/flaming-candle-blowout/hero-1.jpg' },
+      { nm: 'Торт', kind: 'object', hint: 'Высокий белый торт со свечами', img: '/sindikat-prototypes/assets/ext/flaming-candle-blowout/hero-2.jpg' },
     ] },
-  { id: 'fans-go-wild', title: 'Фанаты сходят с ума', type: 'video', cat: 'Новое', media: 'fans-go-wild', src: '/sindikat-admin-prototype/assets/ext/fans-go-wild/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/fans-go-wild/poster.webp',
+  { id: 'fans-go-wild', title: 'Фанаты сходят с ума', type: 'video', cat: 'Новое', media: 'fans-go-wild', src: '/sindikat-prototypes/assets/ext/fans-go-wild/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/fans-go-wild/poster.webp',
     ar: '9:16', arn: 9 / 16, cost: 44, model: 'Seedance 2.5 Pro', dur: '13 с', res: '720p', audio: false,
     chars: [
-      { nm: 'Звезда', kind: 'person', hint: 'В центре толпы', img: '/sindikat-admin-prototype/assets/ext/fans-go-wild/hero-1.jpg' },
+      { nm: 'Звезда', kind: 'person', hint: 'В центре толпы', img: '/sindikat-prototypes/assets/ext/fans-go-wild/hero-1.jpg' },
     ] },
-  { id: 'na-skutere-s-pesney', title: 'На скутере с песней', type: 'video', cat: 'Новое', media: 'na-skutere-s-pesney', src: '/sindikat-admin-prototype/assets/ext/na-skutere-s-pesney/video.webm', posterSrc: '/sindikat-admin-prototype/assets/ext/na-skutere-s-pesney/poster.jpg',
+  { id: 'na-skutere-s-pesney', title: 'На скутере с песней', type: 'video', cat: 'Новое', media: 'na-skutere-s-pesney', src: '/sindikat-prototypes/assets/ext/na-skutere-s-pesney/video.webm', posterSrc: '/sindikat-prototypes/assets/ext/na-skutere-s-pesney/poster.jpg',
     ar: '16:9', arn: 16 / 9, cost: 52, model: 'WAN 3.0', dur: '15 с', res: '720p', audio: true,
     chars: [
-      { nm: 'Водитель', kind: 'person', hint: 'Впереди, в шлеме', img: '/sindikat-admin-prototype/assets/ext/na-skutere-s-pesney/hero-1.jpg' },
-      { nm: 'Пассажирка', kind: 'person', hint: 'Сзади, за водителем', img: '/sindikat-admin-prototype/assets/ext/na-skutere-s-pesney/hero-2.jpg' },
+      { nm: 'Водитель', kind: 'person', hint: 'Впереди, в шлеме', img: '/sindikat-prototypes/assets/ext/na-skutere-s-pesney/hero-1.jpg' },
+      { nm: 'Пассажирка', kind: 'person', hint: 'Сзади, за водителем', img: '/sindikat-prototypes/assets/ext/na-skutere-s-pesney/hero-2.jpg' },
     ] },
-  { id: 'sani-bez-tormozov', title: 'Сани без тормозов', type: 'video', cat: 'Новогоднее', media: 'sani-bez-tormozov', src: '/sindikat-admin-prototype/assets/ext/sani-bez-tormozov/video.webm', posterSrc: '/sindikat-admin-prototype/assets/ext/sani-bez-tormozov/poster.jpg',
+  { id: 'sani-bez-tormozov', title: 'Сани без тормозов', type: 'video', cat: 'Новогоднее', media: 'sani-bez-tormozov', src: '/sindikat-prototypes/assets/ext/sani-bez-tormozov/video.webm', posterSrc: '/sindikat-prototypes/assets/ext/sani-bez-tormozov/poster.jpg',
     ar: '9:16', arn: 9 / 16, cost: 48, model: 'WAN 3.0', dur: '13 с', res: '720p', audio: true,
     chars: [
-      { nm: 'Лежащий', kind: 'person', hint: 'На красных санках', img: '/sindikat-admin-prototype/assets/ext/sani-bez-tormozov/hero-1.jpg' },
-      { nm: 'Стоящий', kind: 'person', hint: 'Стоит на полозьях сзади', img: '/sindikat-admin-prototype/assets/ext/sani-bez-tormozov/hero-2.jpg' },
+      { nm: 'Лежащий', kind: 'person', hint: 'На красных санках', img: '/sindikat-prototypes/assets/ext/sani-bez-tormozov/hero-1.jpg' },
+      { nm: 'Стоящий', kind: 'person', hint: 'Стоит на полозьях сзади', img: '/sindikat-prototypes/assets/ext/sani-bez-tormozov/hero-2.jpg' },
     ] },
-  { id: 'tanec-litvina', title: 'Танец на заправке', type: 'video', cat: 'Танцы', media: 'tanec-litvina', src: '/sindikat-admin-prototype/assets/ext/tanec-litvina/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/tanec-litvina/poster.webp',
+  { id: 'tanec-litvina', title: 'Танец на заправке', type: 'video', cat: 'Танцы', media: 'tanec-litvina', src: '/sindikat-prototypes/assets/ext/tanec-litvina/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/tanec-litvina/poster.webp',
     ar: '9:16', arn: 9 / 16, cost: 60, model: 'WAN 3.0', dur: '15 с', res: '720p', audio: true,
     chars: [
-      { nm: 'В бархатном пиджаке', kind: 'person', hint: 'Начинает танец на парковке', img: '/sindikat-admin-prototype/assets/ext/tanec-litvina/hero-1.webp' },
-      { nm: 'В костюме с галстуком', kind: 'person', hint: 'Танцует, снимая себя с руки', img: '/sindikat-admin-prototype/assets/ext/tanec-litvina/hero-2.webp' },
-      { nm: 'Девушка в зелёном', kind: 'person', hint: 'Выходит из серебристой машины', img: '/sindikat-admin-prototype/assets/ext/tanec-litvina/hero-3.webp' },
+      { nm: 'В бархатном пиджаке', kind: 'person', hint: 'Начинает танец на парковке', img: '/sindikat-prototypes/assets/ext/tanec-litvina/hero-1.webp' },
+      { nm: 'В костюме с галстуком', kind: 'person', hint: 'Танцует, снимая себя с руки', img: '/sindikat-prototypes/assets/ext/tanec-litvina/hero-2.webp' },
+      { nm: 'Девушка в зелёном', kind: 'person', hint: 'Выходит из серебристой машины', img: '/sindikat-prototypes/assets/ext/tanec-litvina/hero-3.webp' },
     ] },
-  { id: 'lyubimyy-chelovek-zombi', title: 'Любимый человек — зомби', type: 'video', cat: 'Кино', media: 'lyubimyy-chelovek-zombi', src: '/sindikat-admin-prototype/assets/ext/lyubimyy-chelovek-zombi/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/lyubimyy-chelovek-zombi/poster.jpg',
+  { id: 'lyubimyy-chelovek-zombi', title: 'Любимый человек — зомби', type: 'video', cat: 'Кино', media: 'lyubimyy-chelovek-zombi', src: '/sindikat-prototypes/assets/ext/lyubimyy-chelovek-zombi/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/lyubimyy-chelovek-zombi/poster.jpg',
     ar: '9:16', arn: 9 / 16, cost: 60, model: 'WAN 3.0', dur: '15 с', res: '720p', audio: true,
     chars: [
-      { nm: 'Герой', kind: 'person', hint: 'Узнаёт близкого человека', img: '/sindikat-admin-prototype/assets/ext/lyubimyy-chelovek-zombi/hero-1.webp' },
-      { nm: 'Любимый человек', kind: 'person', hint: 'В двух образах: зомби и человек', img: '/sindikat-admin-prototype/assets/ext/lyubimyy-chelovek-zombi/hero-2.webp' },
+      { nm: 'Герой', kind: 'person', hint: 'Узнаёт близкого человека', img: '/sindikat-prototypes/assets/ext/lyubimyy-chelovek-zombi/hero-1.webp' },
+      { nm: 'Любимый человек', kind: 'person', hint: 'В двух образах: зомби и человек', img: '/sindikat-prototypes/assets/ext/lyubimyy-chelovek-zombi/hero-2.webp' },
     ] },
-  { id: 'zimniy-drift', title: 'Зимний дрифт', type: 'video', cat: 'Новогоднее', media: 'zimniy-drift', src: '/sindikat-admin-prototype/assets/ext/zimniy-drift/video.mp4', posterSrc: '/sindikat-admin-prototype/assets/ext/zimniy-drift/poster.webp',
+  { id: 'zimniy-drift', title: 'Зимний дрифт', type: 'video', cat: 'Новогоднее', media: 'zimniy-drift', src: '/sindikat-prototypes/assets/ext/zimniy-drift/video.mp4', posterSrc: '/sindikat-prototypes/assets/ext/zimniy-drift/poster.webp',
     ar: '9:16', arn: 9 / 16, cost: 60, model: 'WAN 3.0', dur: '15 с', res: '720p', audio: true,
     chars: [
-      { nm: 'Водитель', kind: 'person', hint: 'Чёткий портрет, лицо открыто', img: '/sindikat-admin-prototype/assets/ext/zimniy-drift/hero-1.webp' },
-      { nm: 'Машина', kind: 'car', opt: true, hint: 'Без фото — серебристый седан из ролика', img: '/sindikat-admin-prototype/assets/ext/zimniy-drift/hero-2.webp' },
+      { nm: 'Водитель', kind: 'person', hint: 'Чёткий портрет, лицо открыто', img: '/sindikat-prototypes/assets/ext/zimniy-drift/hero-1.webp' },
+      { nm: 'Машина', kind: 'car', opt: true, hint: 'Без фото — серебристый седан из ролика', img: '/sindikat-prototypes/assets/ext/zimniy-drift/hero-2.webp' },
     ] },
 ];
 
@@ -164,22 +164,22 @@ const meta = (t) => [t.model, t.ar, t.dur, t.res, t.type === 'video' ? (t.audio 
 
 /* ── Шапка, как AppShell: логотип, разделы, баланс с монетой, аккаунт; на телефоне — «≡» ── */
 function header(active = 'trends') {
-  const sections = [['Чат', '#'], ['Фото', '#'], ['Видео', '/sindikat-admin-prototype/video/'], ['Аудио', '#']]
+  const sections = [['Чат', '#'], ['Фото', '#'], ['Видео', '/sindikat-prototypes/video/'], ['Аудио', '#']]
     .map(([l, h]) => `<a href="${h}"${active === 'video' && l === 'Видео' ? ' aria-current="page"' : ''}>${l}${ic('chevDown')}</a>`).join('');
   return `<header class="hdr">
-    <a class="logo" href="/sindikat-admin-prototype/trends/" aria-label="Sindikat — на главную"><img src="/sindikat-admin-prototype/assets/brand/logo.svg" alt="" width="649" height="96"></a>
-    <nav class="nav" aria-label="Разделы"><a href="/sindikat-admin-prototype/trends/"${active === 'trends' ? ' aria-current="page"' : ''}>Тренды<span class="nw">New</span></a>${sections}<a href="#">Тарифы</a></nav>
+    <a class="logo" href="/sindikat-prototypes/trends/" aria-label="Sindikat — на главную"><img src="/sindikat-prototypes/assets/brand/logo.svg" alt="" width="649" height="96"></a>
+    <nav class="nav" aria-label="Разделы"><a href="/sindikat-prototypes/trends/"${active === 'trends' ? ' aria-current="page"' : ''}>Тренды<span class="nw">New</span></a>${sections}<a href="#">Тарифы</a></nav>
     <div class="hdr-r">
       <div class="bal"><a class="num" href="#" title="Баланс"><img src="${COIN}" alt="">1 240<span class="sr-only"> кредитов</span></a><a class="plus" href="#" aria-label="Пополнить баланс"><span>${ic('plus')}</span></a></div>
       <div class="acct"><button class="me" aria-label="Аккаунт" aria-haspopup="menu" aria-expanded="false"><span>${ic('user')}</span></button>
-        <div class="acct-menu" role="menu" hidden><a role="menuitem" href="/sindikat-admin-prototype/library/">${ic('grid')}Мои работы</a><a role="menuitem" href="/sindikat-admin-prototype/library/?f=trends">${ic('flame')}Результаты трендов</a></div></div>
+        <div class="acct-menu" role="menu" hidden><a role="menuitem" href="/sindikat-prototypes/library/">${ic('grid')}Мои работы</a><a role="menuitem" href="/sindikat-prototypes/library/?f=trends">${ic('flame')}Результаты трендов</a></div></div>
       <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="mmenu">${ic('menu')}</button>
     </div>
   </header>
   <nav class="mmenu" id="mmenu" aria-label="Меню" hidden>
-    <a href="/sindikat-admin-prototype/trends/"${active === 'trends' ? ' aria-current="page"' : ''}>${ic('flame')}Тренды<span class="nw">New</span></a>
-    <a href="#">${ic('pen')}Чат</a><a href="#">${ic('image')}Фото</a><a href="/sindikat-admin-prototype/video/"${active === 'video' ? ' aria-current="page"' : ''}>${ic('film')}Видео</a><a href="#">${ic('vol')}Аудио</a>
-    <a href="/sindikat-admin-prototype/library/"${active === null ? ' aria-current="page"' : ''}>${ic('grid')}Мои работы</a><a href="#">${ic('sparkles')}Тарифы</a>
+    <a href="/sindikat-prototypes/trends/"${active === 'trends' ? ' aria-current="page"' : ''}>${ic('flame')}Тренды<span class="nw">New</span></a>
+    <a href="#">${ic('pen')}Чат</a><a href="#">${ic('image')}Фото</a><a href="/sindikat-prototypes/video/"${active === 'video' ? ' aria-current="page"' : ''}>${ic('film')}Видео</a><a href="#">${ic('vol')}Аудио</a>
+    <a href="/sindikat-prototypes/library/"${active === null ? ' aria-current="page"' : ''}>${ic('grid')}Мои работы</a><a href="#">${ic('sparkles')}Тарифы</a>
   </nav>`;
 }
 
@@ -198,7 +198,7 @@ function initGrid(root) {
     <div class="filters">
       <div class="cats" role="group" aria-label="Категории"></div>
       <div class="typeseg" role="radiogroup" aria-label="Тип"><button role="radio" data-t="all">Все</button><button role="radio" data-t="video">Видео</button><button role="radio" data-t="image">Фото</button></div>
-      <a class="mine" href="/sindikat-admin-prototype/library/?f=trends" aria-label="Мои результаты">${ic('grid')}<span class="lbl">Мои результаты</span>${mineTotal ? `<span class="n">${mineTotal}</span>` : ''}</a>
+      <a class="mine" href="/sindikat-prototypes/library/?f=trends" aria-label="Мои результаты">${ic('grid')}<span class="lbl">Мои результаты</span>${mineTotal ? `<span class="n">${mineTotal}</span>` : ''}</a>
     </div>
     <div class="grid" id="grid"></div>
   </main>`;
@@ -209,7 +209,7 @@ function initGrid(root) {
     const inner = t.type === 'video'
       ? `<video muted loop playsinline preload="none" poster="${poster(t)}" data-src="${video(t)}"></video>`
       : `<img loading="lazy" src="${A + t.media}.webp" alt="">`;
-    return `<a class="card" href="/sindikat-admin-prototype/trends/${t.id}/">
+    return `<a class="card" href="/sindikat-prototypes/trends/${t.id}/">
       <span class="ticon" aria-hidden="true">${ic(t.type === 'video' ? 'film' : 'image')}</span>
       ${mineBy[t.id] ? `<span class="mtag">${ic('ok')}Ваши результаты · ${mineBy[t.id]}</span>` : ''}
       <span class="use" aria-hidden="true">${ic('sparkles')}Повторить тренд</span>
@@ -303,7 +303,7 @@ function templatePrompt(t, wish, photos = []) {
     ...t.chars.map((c, i) => c.opt && !photos[i] ? null : `@image${i + 1} — ${c.nm}${c.hint && !c.opt ? ' (' + c.hint.toLowerCase() + ')' : ''}: ${how[c.kind] || how.object}.`).filter(Boolean),
     'Остальное оставь как в примере.', ...(wish ? ['Пожелание: ' + wish] : [])].join('\n');
 }
-const studioHref = (t, run) => `/sindikat-admin-prototype/video/?trend=${t.id}${run ? '&run=' + run.id : ''}`;
+const studioHref = (t, run) => `/sindikat-prototypes/video/?trend=${t.id}${run ? '&run=' + run.id : ''}`;
 const mockIdx = {};
 const mockFor = (kind) => { const l = KIND[kind].mocks; mockIdx[kind] = ((mockIdx[kind] ?? -1) + 1) % l.length; return A + l[mockIdx[kind]] + '.webp'; };
 const time = (r) => { const s = Math.floor((Date.now() - r.t0) / 1000); return `0:${String(s).padStart(2, '0')}`; };
@@ -314,7 +314,7 @@ function initTrend(root, slug) {
   root.innerHTML = header() + `<div class="ws">
     <div class="stagecol">
       <div class="feed" id="feed">${T.map(slide).join('')}</div>
-      <a class="back" href="/sindikat-admin-prototype/trends/">${ic('chevLeft')}Все тренды</a>
+      <a class="back" href="/sindikat-prototypes/trends/">${ic('chevLeft')}Все тренды</a>
       <div class="arrows">
         <button class="arr msound" id="msound" data-c="mute" aria-label="Включить звук">${ic('volX')}</button>
         <button class="arr" id="prev" aria-label="Предыдущий тренд">${ic('chevUp')}<span class="tip"><span class="label">Назад</span><b></b></span></button>
@@ -398,7 +398,7 @@ function initTrend(root, slug) {
         aria-pressed="${r.id === s.sel}" aria-label="Вариант ${n - i}${r.done ? ', ' + ago(r.t0 + GEN_MS) : ', генерируется'}">
         ${r.done ? `<img class="v${r.v}" src="${poster(t)}" alt="" loading="lazy">` : '<span class="mini"><i></i></span>'}
         <span class="gcap"><b>${n - i}</b>${r.done ? `<span>${ago(r.t0 + GEN_MS)}</span>` : `<span class="tm" data-run="${r.id}">${time(r)}</span>`}</span>
-      </button>`).join('') + `<a class="glink" href="/sindikat-admin-prototype/library/?f=trends">Все в «Мои работы»</a>`;
+      </button>`).join('') + `<a class="glink" href="/sindikat-prototypes/library/?f=trends">Все в «Мои работы»</a>`;
   }
   // Под открытым вариантом: к сетке, ‹ N из M ›, скачать, ещё вариант, доработать
   function bar(t, s) {
@@ -478,7 +478,7 @@ function initTrend(root, slug) {
     if (current === id) return;
     current = id;
     const i = idx(), t = T[i];
-    history.replaceState(null, '', '/sindikat-admin-prototype/trends/' + id + '/');
+    history.replaceState(null, '', '/sindikat-prototypes/trends/' + id + '/');
     document.title = t.title + ' — тренды Sindikat';
     prev.disabled = i === 0;
     next.disabled = i === T.length - 1;
@@ -630,7 +630,7 @@ function initTrend(root, slug) {
       const tt = T.find((x) => x.id === id);
       syncStage(tt);
       if (current === id) renderPanel(false);
-      toast(`${ic('ok')}<span>«${esc(tt.title)}» — готово</span><a href="/sindikat-admin-prototype/library/?f=trends">Мои работы</a>`);
+      toast(`${ic('ok')}<span>«${esc(tt.title)}» — готово</span><a href="/sindikat-prototypes/library/?f=trends">Мои работы</a>`);
     }));
     S.forEach((s, id) => {
       const sel = s.runs.find((r) => r.id === s.sel);
@@ -650,7 +650,7 @@ function initTrend(root, slug) {
   slides.forEach((s) => io.observe(s));
 }
 
-/* ══════════ Студия: чат модели с шаблоном тренда (/sindikat-admin-prototype/video/?trend=…&run=…) ══════════ */
+/* ══════════ Студия: чат модели с шаблоном тренда (/sindikat-prototypes/video/?trend=…&run=…) ══════════ */
 function initStudio(root) {
   const q = new URLSearchParams(location.search);
   const t = T.find((x) => x.id === q.get('trend'));
@@ -660,7 +660,7 @@ function initStudio(root) {
   const title = t ? 'Тренд: ' + t.title : 'Новый чат';
   root.innerHTML = header('video') + `<div class="studio">
     <aside class="chats" aria-label="Чаты">
-      <a class="btn btn-secondary btn-block" href="/sindikat-admin-prototype/video/">${ic('plus')}Новый чат</a>
+      <a class="btn btn-secondary btn-block" href="/sindikat-prototypes/video/">${ic('plus')}Новый чат</a>
       <div class="label chl">Чаты</div>
       <a class="chat on" href="#" aria-current="page">${ic(t ? 'flame' : 'film')}<span>${esc(title)}</span></a>
       <a class="chat" href="#">${ic('film')}<span>Кот-космонавт</span></a>
@@ -672,7 +672,7 @@ function initStudio(root) {
   </div>`;
   const feed = root.querySelector('#sfeed'), body = root.querySelector('#spbody'), foot = root.querySelector('#spfoot');
   if (!t) {
-    feed.innerHTML = `<div class="shero"><h1>Новый чат</h1><p>Опишите ролик или начните с тренда — промпт и параметры подставятся сами.</p><a class="btn btn-secondary" href="/sindikat-admin-prototype/trends/">${ic('flame')}Выбрать тренд</a></div>`;
+    feed.innerHTML = `<div class="shero"><h1>Новый чат</h1><p>Опишите ролик или начните с тренда — промпт и параметры подставятся сами.</p><a class="btn btn-secondary" href="/sindikat-prototypes/trends/">${ic('flame')}Выбрать тренд</a></div>`;
     body.innerHTML = `<div class="tile2"><span class="mk">Kl</span><span class="tv"><span class="label">Модель</span><b>Kling 3.0</b></span>${ic('chevDown')}</div>
       <textarea class="field" id="sprompt" rows="6" placeholder="Опишите, что должно быть в ролике…"></textarea>`;
     foot.innerHTML = `<button class="btn btn-primary btn-block" disabled>Сгенерировать</button>`;
@@ -686,7 +686,7 @@ function initStudio(root) {
   feed.innerHTML = `<div class="tcard"><img src="${poster(t)}" alt="">
       <div><div class="label">Шаблон тренда</div><b>${esc(t.title)}</b>
         <p>${run ? 'Результат тренда перенесён сюда. Опишите в промпте, что поменять, и запустите ещё раз.' : 'Модель, параметры, промпт и файлы подставлены из тренда. Поправьте промпт и запустите.'}</p>
-        <a class="lnk" href="/sindikat-admin-prototype/trends/${t.id}/">${ic('chevLeft')}К тренду</a></div></div>`
+        <a class="lnk" href="/sindikat-prototypes/trends/${t.id}/">${ic('chevLeft')}К тренду</a></div></div>`
     + (run ? msg(`<div class="req"><div class="atts">${photos.filter(Boolean).map((p) => `<img src="${p}" alt="">`).join('')}</div><p class="bubble">Тренд «${esc(t.title)}»${run.wish ? '<br>' + esc(run.wish) : ''}</p><span class="label">из трендов</span></div>${answer(run.v)}`) : '');
   body.innerHTML = `
     <div class="tile2"><span class="mk">${esc(t.model.slice(0, 2))}</span><span class="tv"><span class="label">Модель</span><b>${esc(t.model)}</b></span>${ic('chevDown')}</div>
@@ -721,12 +721,12 @@ function initStudio(root) {
       if (!isDone(r)) { box.querySelector('.tm').textContent = time(r); return; }
       clearInterval(tick);
       box.outerHTML = answer(r.v);
-      toast(`${ic('ok')}<span>Ролик готов</span><a href="/sindikat-admin-prototype/library/">Мои работы</a>`);
+      toast(`${ic('ok')}<span>Ролик готов</span><a href="/sindikat-prototypes/library/">Мои работы</a>`);
     }, 500);
   });
 }
 
-/* ══════════ Мои работы (/sindikat-admin-prototype/library/, фильтр «Тренды» — ?f=trends) ══════════ */
+/* ══════════ Мои работы (/sindikat-prototypes/library/, фильтр «Тренды» — ?f=trends) ══════════ */
 const SEED = [
   { img: A + 'generated-image-16-2.webp', title: 'Зимнее утро', model: 'Nano Banana 2.1', ago: 26 * 3600e3 },
   { img: A + '1-491.webp', title: 'Портрет мастера', model: 'Nano Banana 2.1', ago: 50 * 3600e3 },
@@ -768,8 +768,8 @@ function initLibrary(root) {
   function render() {
     cats.innerHTML = F.map(([k, l, fn]) => `<button class="cat" aria-pressed="${k === f}" data-f="${k}">${l}<span class="n">${items.filter(fn).length}</span></button>`).join('');
     const list = items.filter(F.find(([k]) => k === f)[2]);
-    grid.innerHTML = list.map(card).join('') || `<div class="lempty"><p>${f === 'trends' ? 'Здесь появятся результаты трендов' : 'Пока пусто'}</p><a class="btn btn-secondary" href="/sindikat-admin-prototype/trends/">${ic('flame')}Выбрать тренд</a></div>`;
-    history.replaceState(null, '', f === 'all' ? '/sindikat-admin-prototype/library/' : '/sindikat-admin-prototype/library/?f=' + f);
+    grid.innerHTML = list.map(card).join('') || `<div class="lempty"><p>${f === 'trends' ? 'Здесь появятся результаты трендов' : 'Пока пусто'}</p><a class="btn btn-secondary" href="/sindikat-prototypes/trends/">${ic('flame')}Выбрать тренд</a></div>`;
+    history.replaceState(null, '', f === 'all' ? '/sindikat-prototypes/library/' : '/sindikat-prototypes/library/?f=' + f);
   }
   cats.addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { f = b.dataset.f; render(); } });
   render();

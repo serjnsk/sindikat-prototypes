@@ -58,11 +58,11 @@ function adminNav() {
       ${item('Главная', 'dash')}
       ${group('Нейронки', [item('Генерации', 'listChecks'), item('Модели', 'box'), item('Тренды', 'dash'), item('Провайдеры', 'server')])}
       ${group('Токеномика', [item('Воронка', 'funnel'), item('A/B-тест тарифа', 'crown'), item('Тарифы', 'crown'), item('Себестоимость и маржа', 'banknote'), item('Эквайринг', 'card')])}
-      ${group('Контент', [item('Главная страница', 'house'), item('Страницы моделей', 'tpl'), item('Тренды', 'dash', '/sindikat-admin-prototype/admin/content/trends/', true),
+      ${group('Контент', [item('Главная страница', 'house'), item('Страницы моделей', 'tpl'), item('Тренды', 'dash', '/sindikat-prototypes/admin/content/trends/', true),
         item('Меню верхнее', 'ptop'), item('Футер', 'pbottom'), item('Служебные страницы', 'file'), item('Перенос контента', 'fileUp')])}
       ${fold('Инструменты', 'wrench')}${fold('Настройки', 'sliders')}${fold('Мониторинг', 'activity')}
     </nav>
-    <div class="anav-f">${item('В приложение', 'appOut', '/sindikat-admin-prototype/trends/')}<button class="anav-i">${ic('out')}<span>Выйти<small>manager@sindikat.ai</small></span></button></div>
+    <div class="anav-f">${item('В приложение', 'appOut', '/sindikat-prototypes/trends/')}<button class="anav-i">${ic('out')}<span>Выйти<small>manager@sindikat.ai</small></span></button></div>
   </aside>`;
 }
 
@@ -107,8 +107,8 @@ function initAdminList(root) {
   function render() {
     const F = [['all', 'Все'], ...STATUS];
     seg.innerHTML = F.map(([k, l]) => `<button aria-current="${k === f}" data-f="${k}">${l}<span>${k === 'all' ? T.length : T.filter((t) => status(t) === k).length}</span></button>`).join('');
-    rows.innerHTML = T.filter((t) => f === 'all' || status(t) === f).map((t) => `<tr data-href="/sindikat-admin-prototype/admin/content/trends/${t.id}/">
-      <td><a class="atrend" href="/sindikat-admin-prototype/admin/content/trends/${t.id}/"><img src="${poster(t)}" alt=""><span><b>${esc(t.title)}</b><small>/trends/${t.id}</small></span></a></td>
+    rows.innerHTML = T.filter((t) => f === 'all' || status(t) === f).map((t) => `<tr data-href="/sindikat-prototypes/admin/content/trends/${t.id}/">
+      <td><a class="atrend" href="/sindikat-prototypes/admin/content/trends/${t.id}/"><img src="${poster(t)}" alt=""><span><b>${esc(t.title)}</b><small>/trends/${t.id}</small></span></a></td>
       <td>${esc(t.model)}<small class="amuted">${t.ar} · ${t.dur}</small></td>
       <td><div class="achips">${kindsSummary(t.chars)}</div></td>
       <td>${badge(status(t))}</td>
@@ -136,9 +136,9 @@ function initAdminTrend(root, slug) {
   let scanning = false, testRun = null;
 
   root.innerHTML = `<div class="adm">${adminNav()}<main class="amain">
-    <a class="aback" href="/sindikat-admin-prototype/admin/content/trends/">← Добавленные тренды</a>
+    <a class="aback" href="/sindikat-prototypes/admin/content/trends/">← Добавленные тренды</a>
     <div class="atitle"><h1 id="h1"></h1><span id="badge"></span>
-      <a class="alink" href="/sindikat-admin-prototype/trends/${t.id}/" target="_blank" rel="noreferrer">${ic('ext')}Страница тренда</a>
+      <a class="alink" href="/sindikat-prototypes/trends/${t.id}/" target="_blank" rel="noreferrer">${ic('ext')}Страница тренда</a>
       <div class="sp"></div><span class="dirty" id="dirty" hidden>Есть несохранённые изменения</span>
       <div class="astat">${asel('status', E.status, STATUS)}</div>
       <button class="abtn primary" id="save" disabled>Сохранить</button></div>
@@ -150,7 +150,7 @@ function initAdminTrend(root, slug) {
         <section class="acard" id="s-prompt"></section>
         <section class="acard" id="s-test"></section>
       </div>
-      <aside class="aprev"><div class="aprev-in"><div class="aprev-h"><span class="alabel">Так увидит пользователь</span><a class="alink sm" href="/sindikat-admin-prototype/trends/${t.id}/" target="_blank" rel="noreferrer">Открыть${ic('ext')}</a></div><div class="uprev" id="uprev"></div></div></aside>
+      <aside class="aprev"><div class="aprev-in"><div class="aprev-h"><span class="alabel">Так увидит пользователь</span><a class="alink sm" href="/sindikat-prototypes/trends/${t.id}/" target="_blank" rel="noreferrer">Открыть${ic('ext')}</a></div><div class="uprev" id="uprev"></div></div></aside>
     </div>
   </main></div>
   <dialog class="adlg" id="dlg"></dialog>`;
@@ -336,7 +336,7 @@ function initAdminTrend(root, slug) {
     saveDb(d);
     snap = JSON.stringify(E);
     head();
-    toast(`${ic('ok')}<span>Сохранено — изменения уже на странице тренда</span><a href="/sindikat-admin-prototype/trends/${t.id}/" target="_blank" rel="noreferrer">Открыть</a>`);
+    toast(`${ic('ok')}<span>Сохранено — изменения уже на странице тренда</span><a href="/sindikat-prototypes/trends/${t.id}/" target="_blank" rel="noreferrer">Открыть</a>`);
   });
 
   /* — Кадр героя: остановить ролик на нужном месте, затем нажать на героя — */

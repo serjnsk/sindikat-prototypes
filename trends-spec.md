@@ -1,6 +1,6 @@
 # 11. Раздел «Тренды»
 
-Статус: v2 · 2026-12-10. Внешний вид и тексты — в прототипе: https://serjnsk.github.io/sindikat-admin-prototype/trends/ (админка — https://serjnsk.github.io/sindikat-admin-prototype/admin/content/trends/).
+Статус: v2 · 2026-12-10. Внешний вид и тексты — в прототипе: https://serjnsk.github.io/sindikat-prototypes/trends/ (админка — https://serjnsk.github.io/sindikat-prototypes/admin/content/trends/).
 
 ## 1. Бизнес-логика
 
