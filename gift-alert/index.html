@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Алерт подарочной подписки</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--accent:#53eafd;--hover:#a2f4fd;--ink:#fff;--soft:#b4b7be;--card:#0b0d10}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:#050506;color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow:hidden}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Условная страница под окном */
+.page{position:fixed;inset:-20px;padding:90px 60px;filter:blur(14px);opacity:.5;display:grid;gap:36px;grid-template:300px 380px/repeat(6,1fr)}
+.page i{border-radius:20px;background:linear-gradient(#59616b,#15181c)}
+.page i:nth-child(3n){background:linear-gradient(#7d5a44,#17120f)}
+.page i:nth-child(5){background:linear-gradient(#8a2018,#140606)}
+.page b{grid-column:span 3;border-radius:20px;background:linear-gradient(120deg,#0b3c43,#111417 60%)}
+
+.veil{position:fixed;inset:0;display:grid;place-items:center;padding:20px 20px 84px;background:rgb(0 0 0/.6);overflow:auto;animation:fade .25s}
+.modal{position:relative;width:100%;max-width:480px;border-radius:28px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px rgb(255 255 255/.1),0 30px 90px rgb(0 0 0/.7),0 0 120px rgb(83 234 253/.16);animation:rise .45s cubic-bezier(.2,.9,.3,1)}
+.pic{height:300px;overflow:hidden;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:zoom 1.2s cubic-bezier(.2,.8,.2,1)}
+.text{position:relative;margin-top:-12px;padding:0 32px 32px;text-align:center}
+h1{margin:0;font:700 26px/1.2 Unbounded,Manrope,sans-serif;text-wrap:balance}
+p{margin:12px 0 24px;color:var(--soft);text-wrap:balance}
+.cta{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border-radius:16px;background:var(--accent);color:#0b0c0c;font-weight:700;text-decoration:none;transition:background .15s}
+.cta:hover{background:var(--hover)}
+.x{position:absolute;z-index:1;top:12px;right:12px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(20 24 28/.65);backdrop-filter:blur(12px);cursor:pointer;display:grid;place-items:center}
+.x:hover{background:rgb(60 66 72/.8)}
+
+/* Панель макета: в продукт не входит */
+.bar{position:fixed;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);display:flex;padding:4px;border-radius:26px;background:#22252a;box-shadow:0 8px 30px #000}
+.bar button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:none;color:var(--soft);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.bar [aria-pressed=true]{background:#fff;color:#0b0c0c}
+
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes zoom{from{transform:scale(1.18)}}
+@media(max-width:600px){
+ .page{grid-template:260px 300px/repeat(2,1fr);padding:80px 30px}
+ .page i:nth-child(n+3){display:none}.page b{grid-column:span 2}.page b+b{display:none}
+ .veil{place-items:end center;padding:40px 0 0}
+ .modal{max-width:none;border-radius:28px 28px 0 0;animation-name:sheet}
+ .pic{height:min(68vw,38dvh)}
+ .text{padding:0 20px 92px}
+ h1{font-size:23px}
+}
+@keyframes sheet{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b></div>
+<div class="veil" id="veil">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="title" aria-describedby="desc">
+    <button class="x" id="close" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button>
+    <div class="pic"><img id="pic" src="/sindikat-prototypes/gift-alert/box.webp" alt=""></div>
+    <div class="text">
+      <h1 id="title">Подарите все нейросети сразу</h1>
+      <p id="desc">Подписка на Синдикат для друзей, близких и коллег. Выберите тариф и срок, добавьте поздравление.</p>
+      <a class="cta" id="cta" href="https://sindikat.ai/gift" target="_blank" rel="noopener">Подарить подписку</a>
+    </div>
+  </section>
+</div>
+<div class="bar" role="group" aria-label="Вариант макета">
+  <button id="v-box">Коробка</button><button id="v-ny">Новый год</button>
+</div>
+<script>
+{
+const V={
+  box:['/sindikat-prototypes/gift-alert/box.webp','Подарите все нейросети сразу','Подписка на Синдикат для друзей, близких и коллег. Выберите тариф и срок, добавьте поздравление.'],
+  ny:['/sindikat-prototypes/gift-alert/ny.webp','Положите нейросети под ёлку','Подарите близким подписку на Синдикат. Выберите тариф и срок, добавьте новогоднее поздравление.']
+};
+const $=i=>document.getElementById(i);
+const open=k=>{
+  $('veil').hidden=true;
+  [$('pic').src,$('title').textContent,$('desc').textContent]=V[k];
+  void $('veil').offsetWidth; // перезапуск анимации появления
+  $('veil').hidden=false;
+  for(const n in V)$('v-'+n).setAttribute('aria-pressed',n===k);
+};
+const close=()=>{$('veil').hidden=true;for(const n in V)$('v-'+n).setAttribute('aria-pressed',false)};
+for(const k in V)$('v-'+k).onclick=()=>open(k);
+$('close').onclick=close;
+$('veil').onclick=e=>e.target===$('veil')&&close();
+addEventListener('keydown',e=>e.key==='Escape'&&close());
+const start=()=>open(location.hash==='#ny'?'ny':'box');
+addEventListener('hashchange',start);start();
+}
+</script>
+</body>
+</html>
