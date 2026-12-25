@@ -1,0 +1,35 @@
+/* Единственная правка поверх сайта: поле промпта внизу по центру.
+   Всё остальное — модели, референсы, формат, кнопки у промпта — сам сайт, без изменений.
+   Вид поля взят у раздела «Чат» (/text). На телефоне (<768px) ничего не меняется. */
+@media (min-width: 768px) {
+  :root { --dl: 0px; --dr: 340px; --dh: 116px; }
+  aside[aria-label="Новая генерация"] #prompt {
+    position: fixed; z-index: 20; bottom: 16px;
+    width: min(768px, 100vw - var(--dl) - var(--dr) - 32px);
+    left: calc(var(--dl) + (100vw - var(--dl) - var(--dr)) / 2);
+    transform: translateX(-50%);
+    /* Растёт до 6 строк, дальше текст прокручивается внутри. Отступы сделаны прозрачной рамкой:
+       она не прокручивается, поэтому текст и полоса не заходят на скруглённые края */
+    height: auto !important; min-height: 100px; max-height: 172px; field-sizing: content; resize: none;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: auto; scrollbar-color: auto;
+    padding: 0 12px 0 0; border: solid transparent; border-width: 14px 8px 14px 20px; border-radius: 24px;
+    background: var(--surface-3) border-box; --ring: var(--border);
+    box-shadow: 0 0 0 1px var(--ring), 0 25px 50px -12px rgb(0 0 0 / 0.4);
+    font-size: 16px; line-height: 24px; transition: box-shadow 0.15s;
+  }
+  aside[aria-label="Новая генерация"] #prompt:focus { --ring: color-mix(in srgb, var(--accent) 60%, transparent); }
+  #prompt::-webkit-scrollbar { width: 8px; }
+  #prompt::-webkit-scrollbar-track { background: transparent; }
+  #prompt::-webkit-scrollbar-thumb { border-radius: 8px; background: color-mix(in srgb, var(--faint) 60%, transparent); }
+  #prompt::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+  /* Лента заканчивается над полем */
+  main:has(aside[aria-label="Новая генерация"] #prompt) section[aria-label="Генерации"] { margin-bottom: calc(var(--dh) + 16px); }
+  /* В пустом чате полосы нет; появились генерации — полоса обычная */
+  [data-empty-chat] section[aria-label="Генерации"] { scrollbar-width: none; }
+  /* Справа остаётся только рамка с кнопками; без кнопок пустой рамки нет */
+  div:has(> #prompt) { border-color: transparent !important; background: none !important; box-shadow: none !important; }
+  div:has(> #prompt) > div { padding-left: 0 !important; padding-right: 0 !important; }
+  div:has(> #prompt):not(:has(button)) { position: absolute; width: 0; height: 0; }
+}
+@media (min-width: 1024px) { :root { --dr: 412px; } }
+@media (min-width: 1280px) { :root { --dl: 256px; } }
