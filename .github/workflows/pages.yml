@@ -1,0 +1,59 @@
+# Публикует на GitHub Pages сразу две ветки:
+#   main    -> корень сайта        (согласованные макеты)
+#   preview -> раздел /preview/    (макеты на проверку)
+name: Publish prototypes
+
+on:
+  push:
+    branches: [main, preview]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout all branches
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          git archive origin/main | tar -x -C _site
+          if git rev-parse --verify --quiet origin/preview >/dev/null; then
+            rm -rf _site/preview
+            mkdir -p _site/preview
+            git archive origin/preview | tar -x -C _site/preview
+            # В макетах прописаны пути вида /sindikat-prototypes/...
+            # В превью ведём их в /sindikat-prototypes/preview/..., иначе откроются файлы из main
+            repo="${GITHUB_REPOSITORY#*/}"
+            export repo
+            { grep -rlIZ -F "/$repo/" _site/preview || true; } \
+              | xargs -0 -r perl -pi -e 's{(?<!github\.com/serjnsk)/\Q$ENV{repo}\E/(?!preview/)}{/$ENV{repo}/preview/}g'
+          else
+            echo "::warning::Ветка preview не найдена, опубликована только main"
+          fi
+          rm -rf _site/.github _site/preview/.github
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
