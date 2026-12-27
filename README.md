@@ -9,6 +9,7 @@
 | [Редактор тренда](https://serjnsk.github.io/sindikat-prototypes/admin/content/trends/) | `admin/` |
 | [Видео](https://serjnsk.github.io/sindikat-prototypes/video/) | `video/` |
 | [Мои работы](https://serjnsk.github.io/sindikat-prototypes/library/) | `library/` |
+| [Промпт внизу, чаты и проекты](https://serjnsk.github.io/sindikat-prototypes/prompt-bottom/) | `prompt-bottom/` |
 | [Алерт подарочной подписки](https://serjnsk.github.io/sindikat-prototypes/gift-alert/) | `gift-alert/` |
 
 Папка [`next/`](https://serjnsk.github.io/sindikat-prototypes/next/) — админка целиком, статическая копия сборки сайта. Руками её не правим. Пользователи, платежи и все цифры в ней вымышлены.
