@@ -1,0 +1,54 @@
+1:"$Sreact.fragment"
+6:"site/_next/static/chunks/1gwxpsgj5o88k.js"
+7:I[339756,["$6"],"default"]
+8:I[837457,["$6"],"default"]
+9:"$Sreact.suspense"
+a:"site/_next/static/chunks/1rxpe14ldih06.js"
+b:"site/_next/static/chunks/3kynz66d-ig47.js"
+c:"site/_next/static/chunks/0bz1jrf9alvde.js"
+d:"site/_next/static/chunks/0d8-3lijr-s85.js"
+e:"site/_next/static/chunks/12p_98_shsx1f.js"
+f:"site/_next/static/chunks/038kr33mv6axi.js"
+10:"site/_next/static/chunks/1xqkwvun8csnn.js"
+11:"site/_next/static/chunks/1vyy4f44z_9o1.js"
+12:I[524437,["$6","$a","$b","$c","$d","$e","$f","$10","$11"],"WorkspaceScreen"]
+18:I[897367,["$6"],"OutletBoundary"]
+1a:"ViewportBoundary"
+1b:I[897367,["$6"],"$1a"]
+1d:"MetadataBoundary"
+1e:I[897367,["$6"],"$1d"]
+:HL["site/_next/static/chunks/0xhl2sglldxa1.css","style"]
+:HL["site/_next/static/chunks/0it0951ymdj8g.css","style"]
+:HL["site/_next/static/chunks/2y3x-qu3ipf9p.css","style"]
+14:X
+16:[["children",{"s":"__PAGE__","d":{"r":["$","$1","c",{"children":["$L17",null,["$","$L18",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]]}],"p":false,"v":null}}]]
+15:[["children",{"s":{"n":"address","t":"d","k":"seedream-4","s":[]},"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$14"},"c":"$Q16"}]]
+13:[["children",{"s":"models","d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$14"},"c":"$Q15"}]]
+5:[["children",{"s":"(workspace)","d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"site/_next/static/chunks/038kr33mv6axi.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"site/_next/static/chunks/1xqkwvun8csnn.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"site/_next/static/chunks/1vyy4f44z_9o1.js","async":true,"nonce":"$undefined"}]],[["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}],["$","$9",null,{"children":["$","$L12",null,{}]}]]]}],"p":false,"v":null},"c":"$Q13"}]]
+3:[["children",{"s":"(app)","d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"site/_next/static/chunks/2y3x-qu3ipf9p.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"site/_next/static/chunks/1rxpe14ldih06.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"site/_next/static/chunks/3kynz66d-ig47.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"site/_next/static/chunks/0bz1jrf9alvde.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"site/_next/static/chunks/0d8-3lijr-s85.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"site/_next/static/chunks/12p_98_shsx1f.js","async":true,"nonce":"$undefined"}]],"$L4"]}],"p":false,"v":null},"c":"$Q5"}]]
+0:{"q":"","i":false,"S":false,"r":"$undefined","b":"81PT-bPSGxMNOD40grp0v","t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"site/_next/static/chunks/0xhl2sglldxa1.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"site/_next/static/chunks/0it0951ymdj8g.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"site/_next/static/chunks/1gwxpsgj5o88k.js","async":true,"nonce":"$undefined"}]],"$L2"]}],"p":false,"v":null},"c":"$Q3"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1b","MsLPYAhyhv1OC4-02ZMRzv",{"children":"$L1c"}],["$","$L1e","MsLPYAhyhv1OC4-02ZMRzm",{"children":[["$","div",null,{"hidden":true,"children":["$","$9",null,{"name":"Next.Metadata","children":"$L1f"}]}],null]}]]}],"p":false,"v":null}}}
+14:C
+1c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0a0a0b"}]]
+21:I[575979,["$6"],"Identify"]
+22:"MergeGuestBookmarks"
+23:I[452644,["$6"],"$22"]
+24:I[666180,["$6"],"AppNameProvider"]
+25:"site/_next/static/chunks/3iejgejpt_guf.js"
+26:I[758298,["$6","$25","$b"],"default"]
+27:"site/_next/static/chunks/27w39-_znoba5.js"
+28:I[512147,["$6","$27","$b"],"AuthCard"]
+29:I[512147,["$6","$27","$b"],"CardLink"]
+2a:I[941665,["$6"],"VisitBeacon"]
+2:["$","html",null,{"lang":"ru","className":"F9Z3CG_variable NPSK0W_variable _5d7fsW_variable","children":[["$","head",null,{"children":"$L20"}],["$","body",null,{"children":[["$","$L21",null,{}],["$","$L23",null,{"signedIn":false}],["$","$L24",null,{"name":"Sindikat","children":["$","$L7",null,{"parallelRouterKey":"children","error":"$26","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"site/_next/static/chunks/3iejgejpt_guf.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"site/_next/static/chunks/3kynz66d-ig47.js","async":true,"nonce":"$undefined"}]],"template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L28",null,{"title":"Страница не найдена","lead":"Возможно, ссылка устарела или страницу удалили. Проверьте адрес или вернитесь на главную.","children":[["$","$L29",null,{"href":"/","primary":true,"children":"На главную"}],["$","$L29",null,{"href":"/models","children":"Каталог моделей"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L2a",null,{}],"$L2b"]}]]}]
+20:["$","script",null,{"src":"https://partnerka.io/t.js","async":true,"data-product":"sindikat"}]
+2c:I[76479,["$6"],"PageMetrics"]
+2b:[["$","div",null,{"hidden":true,"dangerouslySetInnerHTML":{"__html":"<!-- Yandex.Metrika counter -->\n<script type=\"text/javascript\">\n    (function(m,e,t,r,i,k,a){\n        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};\n        m[i].l=1*new Date();\n        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}\n        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)\n    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111456719', 'ym');\n\n    ym(111456719, 'init', {defer:true,ssr:true, webvisor:true, clickmap:true, ecommerce:\"dataLayer\", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});\n</script>\n<noscript><div><img src=\"https://mc.yandex.ru/watch/111456719\" style=\"position:absolute; left:-9999px;\" alt=\"\" /></div></noscript>\n<!-- /Yandex.Metrika counter -->"}}],["$","$9",null,{"children":["$","$L2c",null,{}]}]]
+2d:I[601436,["$6","$a","$b","$c","$d","$e","$f","$10","$11"],"WorkspaceRoute"]
+17:["$","$L2d",null,{"section":"image","intro":{"publicAddress":"seedream-4","available":true,"name":"Seedream 4.0","description":"Seedream 4.0 от ByteDance: генерация и правка в одной модели. Выпускает серии связанных картинок с одним стилем и героями, берёт до 10 референсов. Разрешение до 4K."}}]
+2e:I[27201,["$6"],"IconMark"]
+19:null
+1f:[["$","title","0",{"children":"Нейросеть Seedream 4.0 доступ из России, без VPN"}],["$","meta","1",{"name":"description","content":"Генерация изображения с помощью Seedream 4.0. Оплата Российской картой. Предсказуемая стоимость запроса."}],["$","link","2",{"rel":"canonical","href":"https://sindikat.ai/models/seedream-4"}],["$","link","3",{"rel":"icon","href":"site/files/674d67aa-7790-4db8-a9f9-b6be54b81883.png"}],["$","link","4",{"rel":"apple-touch-icon","href":"site/brand/apple-touch-icon.png?v=sindikat"}],["$","$L2e","5",{}]]
+2f:"WorkspaceProvider"
+30:I[601436,["$6","$a","$b","$c","$d","$e","$f","$10","$11"],"$2f"]
+31:I[749830,["$6","$a","$b","$c","$d","$e"],"AppShell"]
+4:["$","$L30",null,{"initial":{"section":"image","intro":"$17:props:intro"},"children":["$","$L31",null,{"trends":true,"initial":null,"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L28",null,{"title":"Страница не найдена","lead":"Возможно, ссылка устарела или страницу удалили. Проверьте адрес или вернитесь на главную.","children":[["$","$L29",null,{"href":"/","primary":true,"children":"На главную"}],["$","$L29",null,{"href":"/models","children":"Каталог моделей"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]
