@@ -1,5 +1,5 @@
-/* Панель запуска внизу по центру: промпт, звук, длительность, качество, формат, цена и кнопка.
-   Правая колонка сайта остаётся целиком, кроме кнопки запуска (см. dock.js). На телефоне (<768px) ничего не меняется. */
+/* Панель запуска внизу по центру: промпт, длительность, качество, формат, цена и кнопка.
+   Эти настройки справа спрятаны, остальные стоят только справа (см. dock.js). На телефоне (<768px) ничего не меняется. */
 .dk { display: none; }
 @media (min-width: 768px) {
   :root { --dl: 0px; --dr: 340px; --dh: 0px; --ph: 0px; --sh: 0px; --low: 0px; --below: 0px; --dw: min(768px, 100vw - var(--dl) - var(--dr) - 32px); --dx: calc(var(--dl) + (100vw - var(--dl) - var(--dr)) / 2); }
@@ -9,7 +9,7 @@
     --ring: var(--border); box-shadow: 0 0 0 1px var(--ring), 0 25px 50px -12px rgb(0 0 0 / 0.4); font-size: 14px; line-height: 20px; transition: box-shadow 0.15s;
   }
   /* Рамка горит, пока включена хотя бы одна кнопка, и гаснет, когда отжаты все (data-dk-lit ставит dock.js) */
-  html:has(:is(#prompt, textarea#param-text):focus) .dk, .dk:has(textarea:focus), .dk:has(.dk-in:focus:not([aria-pressed="false"], [aria-expanded="false"])), html:has(#prompt + div button:focus:not([aria-pressed="false"], [aria-expanded="false"])) .dk, [data-dk-lit]:has(#prompt + div button[aria-pressed="true"]) .dk, html:has(:is([data-dk-talk], [data-dk-scenes]):focus-within) .dk { --ring: color-mix(in srgb, var(--accent) 60%, transparent); }
+  html:has(:is(#prompt, textarea#param-text):focus) .dk, .dk:has(textarea:focus), html:has(#prompt + div button:focus:not([aria-pressed="false"], [aria-expanded="false"])) .dk, [data-dk-lit]:has(#prompt + div button[aria-pressed="true"]) .dk, html:has(:is([data-dk-talk], [data-dk-scenes]):focus-within) .dk { --ring: color-mix(in srgb, var(--accent) 60%, transparent); }
   .dk-gap { height: calc(var(--ph) + var(--sh)); }
   /* Подпись к промпту переехала вниз вместе с ним */
   aside[aria-label="Новая генерация"] label[for="prompt"] { display: none; }
@@ -90,14 +90,15 @@
   aside:has(#prompt) [data-dk-scenes] { border-top: 1px solid var(--border); border-radius: 0; padding-top: 8px; }
   [role="listbox"][data-dk-wide] { width: max-content !important; min-width: 200px; max-width: 320px; }
   [data-dk-pick] [role="listbox"] { visibility: hidden; }
-  /* «?» к промпту, если других кнопок в рамке нет: стоит внутри поля справа вверху. Рядом с другими кнопками остаётся справа */
-  div:has(> #prompt + div button[aria-label^="Подсказка"]):not(:has(button:not([aria-label^="Подсказка"]))) { position: absolute; width: 0; height: 0; }
-  div:has(> #prompt + div button[aria-label^="Подсказка"]):not(:has(button:not([aria-label^="Подсказка"]))) > #prompt { padding-right: 34px; }
-  div:has(> #prompt + div button[aria-label^="Подсказка"]):not(:has(button:not([aria-label^="Подсказка"]))) > #prompt + div button { position: fixed; z-index: 21; left: calc(var(--dx) + var(--dw) / 2 - 44px); bottom: calc(16px + var(--below) + var(--ph) - 35px); }
+  /* «?», который остался один (dock.js ставит data-dk-ask): стоит внутри поля справа вверху. Рядом со своей кнопкой остаётся справа */
+  [data-dk-ask]:not(:has(button:not([aria-label^="Подсказка"]))) { position: absolute; width: 0; height: 0; }
+  [data-dk-ask] > #prompt { padding-right: 34px; }
+  [data-dk-ask] > #prompt + div button[aria-label^="Подсказка"] { position: fixed; z-index: 21; left: calc(var(--dx) + var(--dw) / 2 - 44px); bottom: calc(16px + var(--below) + var(--ph) - 35px); }
   /* Сама подсказка открывается вверх, чтобы не закрывать текст */
-  html:has(div:has(> #prompt + div button[aria-label^="Подсказка"][aria-expanded="true"]):not(:has(button:not([aria-label^="Подсказка"])))) [role="tooltip"] { top: auto !important; bottom: calc(16px + var(--below) + var(--ph) - 11px); }
+  html:has([data-dk-ask] > #prompt + div button[aria-label^="Подсказка"][aria-expanded="true"]) [role="tooltip"] { left: auto !important; right: calc(100vw - var(--dx) - var(--dw) / 2 + 16px) !important; top: auto !important; bottom: calc(16px + var(--below) + var(--ph) - 11px); }
   /* Правая кнопка запуска: она внизу */
-  [data-dk-off], [data-dk-talk] > :first-child, [data-dk-talk] > button, [data-dk-talk] > div > div:first-child > span, [data-dk-talk] label:not([for$="-style"]), [data-dk-scenes] > div:last-child, #prompt + div > span[aria-live], div:has(> textarea#param-text) > div { position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+  [data-dk-full] { grid-column: 1 / -1; }
+  [data-dk-off], [data-dk-gone], [data-dk-talk] > :first-child, [data-dk-talk] > button, [data-dk-talk] > div > div:first-child > span, [data-dk-talk] label:not([for$="-style"]), [data-dk-scenes] > div:last-child, #prompt + div > span[aria-live], div:has(> textarea#param-text) > div { position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; clip-path: inset(50%); opacity: 0; pointer-events: none; }
 }
 @media (min-width: 768px) and (max-width: 1023px) { aside [data-dk-talk] > div:not(:first-child) { grid-template-columns: 104px minmax(0, 1fr) auto 32px; column-gap: 6px; } aside [data-dk-talk]:has([aria-label^="Послушать голос"]) > div:not(:first-child) { grid-template-columns: 136px minmax(0, 1fr) auto 32px; } }
 @media (min-width: 1024px) { :root { --dr: 412px; } }
@@ -140,6 +141,8 @@
 .dk-need { outline: 2px solid var(--need, #f5a524) !important; outline-offset: 0; border-color: transparent !important; box-shadow: none !important; }
 /* Список сайта, открытый с нижней панели, встаёт над нажатой кнопкой */
 [role="listbox"][data-dk] { left: var(--lx) !important; top: auto !important; bottom: var(--ly) !important; width: 260px !important; max-height: var(--lh) !important; }
+.dk-c[data-hint] { justify-content: center; min-width: 32px; padding: 0; margin-left: -2px; color: var(--muted); }
+html:has([data-dk-gone] [aria-label^="Подсказка"][aria-expanded="true"]) [role="tooltip"] { left: var(--lx) !important; top: auto !important; bottom: var(--ly) !important; }
 .dkr { position: fixed; z-index: 60; width: 260px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-3); color: var(--fg); box-shadow: 0 16px 40px rgb(0 0 0 / 0.45); font-size: 14px; }
 .dkr label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .dkr input { width: 100%; accent-color: var(--accent); }
