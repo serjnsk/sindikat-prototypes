@@ -1,14 +1,13 @@
-// Панель запуска внизу: промпт, звук, длительность, качество, формат и «Сгенерировать».
-// Те же настройки есть и справа, кнопка запуска — только внизу. Кнопки из рамки промпта
-// (переключатели, «Элемент 0/3», @…, «?») остаются справа: нажали — рамка внизу подсвечивается (см. dock.css).
-// Своих данных у панели нет: она показывает значения полей правой колонки и нажимает их же, поэтому обе стороны всегда совпадают.
+// Панель запуска внизу: промпт, длительность, качество, формат и «Сгенерировать».
+// Каждая настройка живёт в одном месте: эти — внизу, все остальные, включая звук, — справа.
+// Своих данных у панели нет: поля сайта остаются на странице, но спрятаны, панель показывает их значения и нажимает их же.
+// Кнопки из рамки промпта («Аудио», «Элемент 0/3», @…, «?») справа: нажали — рамка внизу подсвечивается (см. dock.css).
 (() => {
   const root = document.documentElement;
   const side = () => document.querySelector('aside[aria-label="Новая генерация"]');
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  // Что повторяем внизу, в этом порядке: звук, длительность, качество, формат
-  const SOUND = /^(Аудио|Звук( из видео)?)$/;
-  const PARAMS = [SOUND, /^Длительность$/, /^(Качество|Новое качество|Разрешение)$/, /^(Формат|Соотношение сторон|Размер изображения|Формат аудио|output_format)$/];
+  // Что стоит внизу, в этом порядке: длительность, качество, формат
+  const PARAMS = [/^Длительность$/, /^(Качество|Новое качество|Разрешение)$/, /^(Формат|Соотношение сторон|Размер изображения|Формат аудио|output_format)$/];
 
   // У Eleven V4 нет поля промпта, вместо него обычное поле «Текст»: это и есть промпт
   const TEXT = 'textarea#param-text';
@@ -30,7 +29,7 @@
     const by = n.getAttribute('aria-labelledby')?.split(' ')[0];
     return (by && document.getElementById(by)?.textContent.trim()) || n.closest('aside')?.querySelector(`label[for="${n.id}"]`)?.textContent.trim() || n.getAttribute('aria-label') || '';
   };
-  const chip = (target, inner, extra = '') => `<button type="button" class="dk-c${prompt?.parentElement.contains(target) ? ' dk-in' : ''}" data-n="${to(target)}" ${extra}${target.disabled ? ' disabled' : ''}>${inner}</button>`;
+  const chip = (target, inner, extra = '') => `<button type="button" class="dk-c" data-n="${to(target)}" ${extra}${target.disabled ? ' disabled' : ''}>${inner}</button>`;
   const show = (n) => {
     if (n.matches('[role="radiogroup"]')) return `<span class="dk-seg" role="radiogroup" aria-label="Качество">${[...n.querySelectorAll('[role="radio"]')].map((r) => chip(r, `<span>${esc(r.textContent.trim())}</span>`, `role="radio" aria-checked="${r.getAttribute('aria-checked')}"`)).join('')}</span>`;
     if (n.hasAttribute('aria-pressed')) return chip(n, `${n.querySelector('svg')?.outerHTML || ''}<span>${esc(n.textContent.trim())}</span>`, `aria-pressed="${n.getAttribute('aria-pressed')}"${n.title ? ` title="${esc(n.title)}"` : ''}`);
@@ -45,6 +44,35 @@
     const box = main && (main.closest('.sticky') || main);
     document.querySelectorAll('[data-dk-off]').forEach((b) => { if (b !== box) { b.removeAttribute('data-dk-off'); b.querySelectorAll('button').forEach((x) => x.removeAttribute('tabindex')); } });
     if (box) { box.setAttribute('data-dk-off', ''); main.tabIndex = -1; }
+  }
+
+  // «?» из рамки промпта, если рядом с ним нет кнопок или он не поместился в их строку, переходит внутрь поля
+  function askAlone() {
+    const frame = prompt?.id === 'prompt' ? prompt.parentElement : null, q = frame?.querySelector(':scope > div [aria-label^="Подсказка"]');
+    document.querySelectorAll('[data-dk-ask]').forEach((f) => { if (f !== frame) f.removeAttribute('data-dk-ask'); });
+    if (!frame) return;
+    const last = q && [...frame.querySelectorAll(':scope > div button')].filter((b) => b !== q).pop(), row = q?.parentElement;
+    const room = last && row.getBoundingClientRect().right - (parseFloat(getComputedStyle(row).paddingRight) || 0) - last.getBoundingClientRect().right;
+    frame.toggleAttribute('data-dk-ask', !!q && (!last || room < q.offsetWidth + (parseFloat(getComputedStyle(row).columnGap) || 0)));
+  }
+
+  // Настройки, которые стоят внизу, справа прячем вместе с подписью и пустой сеткой вокруг
+  const CONTROL = 'button, input, textarea, select, [role="button"], [role="combobox"]';
+  const hintOf = (n) => n.closest('[data-dk-gone] .rounded-field')?.querySelector('[aria-label^="Подсказка"]'); // «?» у спрятанного поля переезжает вниз вместе с ним
+  function move(a, mine) {
+    const own = (x) => mine.some((n) => n === x || n.contains(x)), gone = new Set();
+    mine.forEach((n) => {
+      let cell = n;
+      while (cell.parentElement !== a && [...cell.parentElement.querySelectorAll(CONTROL)].every((x) => own(x) || x.matches('[aria-label^="Подсказка"]'))) cell = cell.parentElement;
+      gone.add(cell);
+    });
+    document.querySelectorAll('[data-dk-gone]').forEach((c) => { if (!gone.has(c)) { c.removeAttribute('data-dk-gone'); c.querySelectorAll('[tabindex="-1"][data-dk-tab]').forEach((x) => { x.removeAttribute('tabindex'); x.removeAttribute('data-dk-tab'); }); } });
+    gone.forEach((c) => { c.setAttribute('data-dk-gone', ''); [c, ...c.querySelectorAll(CONTROL)].forEach((x) => { if (x.matches(CONTROL) && !x.hasAttribute('tabindex')) { x.tabIndex = -1; x.setAttribute('data-dk-tab', ''); } }); });
+    // Осталось нечётное число половинок — последняя занимает всю строку
+    a.querySelectorAll('.grid-cols-2').forEach((g) => {
+      const half = [...g.children].filter((c) => !c.hasAttribute('data-dk-gone') && !c.classList.contains('col-span-2')), last = half.length % 2 ? half[half.length - 1] : null, cut = !!g.querySelector(':scope > [data-dk-gone]');
+      [...g.children].forEach((c) => c.toggleAttribute('data-dk-full', cut && c === last));
+    });
   }
 
   // Диалоги: у каждой реплики свой голос и текст. Блок реплик сайта целиком стоит внизу на месте промпта,
@@ -123,7 +151,7 @@
     root.toggleAttribute('data-dock', on);
     // Пустой чат: по нему стили убирают полосу прокрутки у ленты
     root.toggleAttribute('data-empty-chat', [...document.querySelectorAll('section[aria-label="Генерации"] p.text-faint')].some((p) => p.textContent.includes('Здесь появятся генерации')));
-    if (!on) { el.remove(); hide(null); closePop(); setTalk(null); watchPrompt(null); return; }
+    if (!on) { el.remove(); hide(null); move(document.body, []); closePop(); setTalk(null); watchPrompt(null); return; }
     if (!el.isConnected) document.body.append(el);
     act = [];
     watchPrompt(a.querySelector('#prompt') || a.querySelector(TEXT));
@@ -145,17 +173,18 @@
     count.style.color = total ? getComputedStyle(total).color : '';
 
     const found = [];
-    a.querySelectorAll('button[aria-pressed]').forEach((n) => { if (seen(n) && SOUND.test(n.textContent.trim())) found.push([0, n]); });
     a.querySelectorAll('[role="combobox"], input[type="range"]').forEach((n) => { const k = PARAMS.findIndex((r) => r.test(labelOf(n))); if (k >= 0 && seen(n)) found.push([k, n]); });
     // У некоторых моделей качество — переключатель «Стандарт · 720p / Pro · 1080p»
-    a.querySelectorAll('[role="radiogroup"]').forEach((g) => { const r = [...g.querySelectorAll('[role="radio"]')]; if (seen(g) && r.length && r.every((x) => /\d+p\b/.test(x.textContent))) found.push([2, g]); });
+    a.querySelectorAll('[role="radiogroup"]').forEach((g) => { const r = [...g.querySelectorAll('[role="radio"]')]; if (seen(g) && r.length && r.every((x) => /\d+p\b/.test(x.textContent))) found.push([1, g]); });
     const mine = found.sort((x, y) => x[0] - y[0]).map((f) => f[1]);
+    move(a, mine);
+    askAlone();
     const main = [...a.querySelectorAll('button')].filter((b) => /h-control-lg/.test(b.className)).pop();
     hide(main);
 
     const key = (b) => (b.getAttribute('aria-label') || b.textContent).split(':')[0].trim();
     if (chipsEl.contains(document.activeElement)) refocus = refocus || key(document.activeElement);
-    put(chipsEl, 'chips', (adder() ? chip(adder(), `<svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>${scenes() ? 'Сцена' : 'Реплика'}</span>`, `data-add aria-label="Добавить ${scenes() ? 'сцену' : 'реплику'}"`) : '') + mine.map(show).join(''));
+    put(chipsEl, 'chips', (adder() ? chip(adder(), `<svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>${scenes() ? 'Сцена' : 'Реплика'}</span>`, `data-add aria-label="Добавить ${scenes() ? 'сцену' : 'реплику'}"`) : '') + mine.map((n) => show(n) + (hintOf(n) ? chip(hintOf(n), '?', `data-hint aria-label="${esc(hintOf(n).getAttribute('aria-label'))}"`) : '')).join(''));
     if (refocus) { const b = [...chipsEl.querySelectorAll('.dk-c')].find((x) => key(x) === refocus); refocus = null; if (b && document.activeElement !== b) b.focus({ preventScroll: true }); }
 
     if (main) { put(go, 'go', main.innerHTML); go.disabled = main.disabled; go.dataset.n = to(main); }
@@ -194,6 +223,7 @@
   function lead() {
     const a = side(), n = a && where(note.textContent, a);
     if (!n) return;
+    if (n.closest('[data-dk-gone]')) return void chipsEl.querySelector(`[data-n="${act.indexOf(n)}"]`)?.focus(); // само поле стоит внизу
     const d = n.closest('details');
     if (d) d.open = true;
     const shown = n.getAttribute('role') === 'combobox' ? n.closest('.rounded-field') || n : n;
@@ -263,11 +293,12 @@
     if (!n || was === n) { was = null; if (n && pop) closePop(); return; } // повторное нажатие закрывает список
     if (b.hasAttribute('data-add')) return void addTurn();
     if (n.type === 'range') return openRange(n, b);
-    if (n.getAttribute('role') === 'combobox') {
+    if (n.getAttribute('role') === 'combobox' || b.hasAttribute('data-hint')) {
       const r = b.getBoundingClientRect();
       root.style.setProperty('--lx', `${Math.max(8, Math.min(r.left, innerWidth - 276))}px`);
       root.style.setProperty('--ly', `${innerHeight - r.top + 8}px`);
       root.style.setProperty('--lh', `${Math.min(320, r.top - 80)}px`);
+      if (b.hasAttribute('data-hint')) return void setTimeout(() => n.click()); // после этого нажатия, иначе сайт сразу закроет подсказку
       opened = { n, label: b.getAttribute('aria-label').split(':')[0] };
       n.focus({ preventScroll: true });
     }
