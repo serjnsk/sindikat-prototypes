@@ -69,4 +69,6 @@
 .cpd footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
 .cpt { position: fixed; z-index: 80; left: 50%; bottom: 150px; translate: -50% 0; max-width: calc(100vw - 32px); padding: 10px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-3); color: var(--fg); font-size: 14px; box-shadow: 0 16px 40px rgb(0 0 0 / 0.45); }
 .cpt:empty { display: none; }
+[data-dock] .cpt { bottom: calc(var(--dh, 118px) + 32px); }
 @media (prefers-reduced-motion: reduce) { .cp *, .cp-btn { transition: none !important; } }
+

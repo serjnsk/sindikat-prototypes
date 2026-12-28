@@ -11,7 +11,13 @@
     const url = new URL(typeof input === 'string' ? input : input.url || String(input), location.origin), path = url.pathname;
     if (url.href.startsWith(new URL('site/', base).href)) return nativeFetch(input, init);
     if ((init.method || 'GET') !== 'GET') return json({ error: { code: 'mockup', message: 'Это макет: генерации здесь не запускаются' } }, 403);
-    if (path === '/api/catalog') return nativeFetch(new URL(`site/catalog-${url.searchParams.get('section') || 'video'}.json`, base));
+    if (path === '/api/catalog') {
+      const get = (s) => nativeFetch(new URL(`site/catalog-${s}.json`, base)), section = url.searchParams.get('section');
+      if (section) return get(section);
+      // Меню в шапке просит каталог целиком: складываем его из четырёх разделов
+      const all = await Promise.all(['text', 'image', 'video', 'audio'].map((s) => get(s).then((r) => r.json())));
+      return json({ ...all[0], models: all.flatMap((c) => c.models) });
+    }
     if (path === '/api/ab-trial/context') return json({ variant: 'none', userId: null });
     if (path.startsWith('/api/')) return json({ error: 'Нужен вход' }, 401);
     const page = path.match(/^\/(?:models\/([\w.-]+)|(image|video|audio|text))$/), h = new Headers(init.headers);
