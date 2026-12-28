@@ -8,8 +8,8 @@
     display: block; padding: 0 10px 10px; border-radius: 24px; background: var(--surface-3); color: var(--fg);
     --ring: var(--border); box-shadow: 0 0 0 1px var(--ring), 0 25px 50px -12px rgb(0 0 0 / 0.4); font-size: 14px; line-height: 20px; transition: box-shadow 0.15s;
   }
-  /* Рамка горит, пока кнопка включена: отжали — гаснет, хотя фокус ещё на кнопке */
-  html:has(:is(#prompt, textarea#param-text):focus) .dk, .dk:has(textarea:focus), .dk:has(.dk-in:focus:not([aria-pressed="false"], [aria-expanded="false"])), html:has(#prompt + div button:focus:not([aria-pressed="false"], [aria-expanded="false"])) .dk, html:has(:is([data-dk-talk], [data-dk-scenes]):focus-within) .dk { --ring: color-mix(in srgb, var(--accent) 60%, transparent); }
+  /* Рамка горит, пока включена хотя бы одна кнопка, и гаснет, когда отжаты все (data-dk-lit ставит dock.js) */
+  html:has(:is(#prompt, textarea#param-text):focus) .dk, .dk:has(textarea:focus), .dk:has(.dk-in:focus:not([aria-pressed="false"], [aria-expanded="false"])), html:has(#prompt + div button:focus:not([aria-pressed="false"], [aria-expanded="false"])) .dk, [data-dk-lit]:has(#prompt + div button[aria-pressed="true"]) .dk, html:has(:is([data-dk-talk], [data-dk-scenes]):focus-within) .dk { --ring: color-mix(in srgb, var(--accent) 60%, transparent); }
   .dk-gap { height: calc(var(--ph) + var(--sh)); }
   /* Подпись к промпту переехала вниз вместе с ним */
   aside[aria-label="Новая генерация"] label[for="prompt"] { display: none; }

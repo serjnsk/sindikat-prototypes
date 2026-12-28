@@ -112,8 +112,13 @@
     if (next) next.focus(); else if (all[at]?.value.trim()) addTurn();
   }, true);
 
+  // Рамка держится по нажатым кнопкам, только если человек сам их трогал: у части моделей «Аудио» включено сразу
+  let model = document.title;
+  document.addEventListener('click', (e) => { if (e.target.closest?.('#prompt + div button[aria-pressed]')) root.setAttribute('data-dk-lit', ''); }, true);
+
   function draw() {
     queued = 0;
+    if (document.title !== model) { model = document.title; root.removeAttribute('data-dk-lit'); }
     const a = side(), on = !!a && innerWidth >= 768;
     root.toggleAttribute('data-dock', on);
     // Пустой чат: по нему стили убирают полосу прокрутки у ленты
