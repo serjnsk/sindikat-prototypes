@@ -141,13 +141,16 @@ document.querySelectorAll('[data-type]').forEach((b) => b.onclick = () => {
   choose(k);
 });
 function choose(k) { const t = TYPES[k]; pick(k); $('prompt').value = t.ask; set('hero', t.hero); if (t.genre) set('genre', t.genre); $('hname').value = ''; go($('form'), 'center'); }
-// Карточки «Какие ещё бывают сказки»: пока нет отдельных страниц, включают настройки в форме
-const KINDS = {
-  night: () => choose('night'),
-  name: () => { pick(null); $('prompt').value = 'Сказка, в которой мой ребёнок – главный герой и находит нового друга'; set('hero', 'Девочка'); set('genre', 'Волшебная'); $('hname').value = ''; $('hname').focus({ preventScroll: true }); go($('form'), 'center'); },
-  fear: () => idea(SLIDES.findIndex((s) => s[0] === 'fox')),
-};
-document.querySelectorAll('[data-kind]').forEach((a) => a.onclick = (e) => { e.preventDefault(); KINDS[a.dataset.kind](); });
+// Примеры сказок: карточка открывает окно с полным текстом, «Сочинить похожую» переносит запрос и настройки в форму
+document.querySelectorAll('[data-read]').forEach((b) => b.onclick = () => { const d = $('read-' + b.dataset.read); d.showModal(); d.querySelector('article').scrollTop = 0; });
+document.querySelectorAll('.ln-read').forEach((d) => {
+  d.onclick = (e) => { if (e.target === d || e.target.closest('[data-shut]')) d.close(); };
+  d.querySelector('[data-like]').onclick = () => {
+    d.close(); pick(null); $('prompt').value = d.querySelector('.ln-ask span').textContent; $('hname').value = '';
+    ['hero', 'genre', 'age', 'len', 'moral'].forEach((k) => set(k, d.dataset[k]));
+    $('prompt').focus({ preventScroll: true }); go($('form'), 'center');
+  };
+});
 let x0 = null, swiped = false;
 $('car').addEventListener('pointerdown', (e) => { x0 = e.clientX; swiped = false; });
 addEventListener('pointerup', (e) => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40) { swiped = true; slide(cur + (d < 0 ? 1 : -1)); } });
@@ -208,3 +211,9 @@ $('dlgX').onclick = () => $('dlg').close();
 $('dlgGo').onclick = (e) => { e.preventDefault(); reg = true; $('dlg').close(); $('form').requestSubmit(); };
 let timer; const toast = (t) => { $('toast').textContent = t; clearTimeout(timer); timer = setTimeout(() => { $('toast').textContent = ''; }, 2500); };
 document.querySelectorAll('[data-soon]').forEach((a) => a.onclick = (e) => { e.preventDefault(); toast(a.dataset.soon || 'В макете этой страницы пока нет'); });
+// Текст перед вопросами: свёрнут, но весь лежит в коде страницы. Поиск по странице раскрывает его сам
+const about = (on) => { if (on) $('about-more').removeAttribute('hidden'); else $('about-more').setAttribute('hidden', 'until-found'); $('about-btn').setAttribute('aria-expanded', String(on)); $('about-btn').textContent = on ? 'Свернуть' : 'Читать дальше'; };
+$('about-btn').onclick = () => { const on = $('about-btn').getAttribute('aria-expanded') !== 'true'; about(on); if (!on) $('about-btn').closest('section').scrollIntoView({ block: 'nearest' }); };
+$('about-more').addEventListener('beforematch', () => about(true));
+// Кнопка под шагами ведёт к форме
+$('how-go').onclick = () => { $('prompt').focus({ preventScroll: true }); go($('form'), 'center'); };
