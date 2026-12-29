@@ -33,7 +33,6 @@ Object.assign(STORIES, {
 });
 
 const LISTS = {
-  model: ['Claude Sonnet 5.6', 'Claude Opus 5.6', 'Gpt 6.3 Astra', 'Gemini 4 Neon', 'DeepSeek V4 Pro'],
   hero: ['Девочка', 'Мальчик', 'Король', 'Фея', 'Русалочка', 'Дракончик', 'Котёнок', 'Ёжик', 'Лисёнок', 'Дед Мороз', 'Снеговик', 'Ёлочка'],
   genre: ['Волшебная', 'Новогодняя', 'Приключение', 'Про животных', 'Про принцесс', 'Богатырская', 'Пиратская', 'Космическая', 'Смешная', 'Небылица', 'Детектив', 'Добрая страшилка', 'Бытовая', 'На ночь', 'Поучительная'],
   age: ['1–3 года', '4–6 лет', '7–9 лет', '10–12 лет'],
@@ -48,7 +47,8 @@ const MORAL = { 'Дружбе': 'вместе любое дело легче', '
 const NAMES = { 'Девочка': 'Маша', 'Мальчик': 'Тёма', 'Король': 'Гордей', 'Фея': 'Искра', 'Русалочка': 'Марина', 'Дракончик': 'Огонёк', 'Котёнок': 'Пушок', 'Ёжик': 'Фырк', 'Лисёнок': 'Рыжик', 'Дед Мороз': 'Мороз Иванович', 'Снеговик': 'Снежок', 'Ёлочка': 'Иголочка' };
 // Длина: минуты чтения вслух и слова, около 120 слов в минуту
 const LEN = { 'Короткая': ['2 минуты', '250 слов'], 'Средняя': ['5 минут', '600 слов'], 'Длинная': ['10 минут', '1200 слов'], 'Большая': ['15 минут', '1800 слов'] };
-const DEFAULTS = { model: 'Claude Sonnet 5.6', hero: 'Девочка', genre: 'Волшебная', age: '4–6 лет', len: 'Средняя', style: 'Современная', moral: 'Дружбе', end: 'Счастливая' };
+// Модель одна для всех сказок: GPT 6.2 Sol, рассуждения глубокие, выбора на странице нет
+const DEFAULTS = { hero: 'Девочка', genre: 'Волшебная', age: '4–6 лет', len: 'Средняя', style: 'Современная', moral: 'Дружбе', end: 'Счастливая' };
 const S = { ...DEFAULTS };
 
 // Списки выбора
@@ -177,7 +177,6 @@ function para(p) {
   if (p[0] === '?') { const [q, a] = p.slice(1).split('|'), d = el('details', 'ln-riddle'); d.append(el('summary', '', q), el('p', '', a)); return d; }
   return el('p', '', p);
 }
-const UP = [['Иллюстрации', 'Нарисовать иллюстрации', '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4L6 21"/>'], ['Озвучка', 'Озвучить', '<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'], ['Мультик', 'Сделать мультик', '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/>']];
 let reg = false, done = false, busy = false;
 $('form').onsubmit = (e) => {
   e.preventDefault(); if (busy) return;
@@ -191,12 +190,11 @@ $('form').onsubmit = (e) => {
   setTimeout(() => {
     art.className = 'ln-cover'; art.innerHTML = t.cover;
     b.replaceChildren(el('small', '', meta), el('h2', '', t.title), ...t.out.map(para)); b.classList.toggle('big', !!t.big);
-    b.insertAdjacentHTML('beforeend', '<div class="st-row"><button type="button" data-a="copy">Скопировать</button><button type="button" data-a="again">Другой вариант</button></div><div class="st-row up">' + UP.map(([a, l, i]) => `<button type="button" data-a="${a}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${l}</button>`).join('') + '</div>');
+    b.insertAdjacentHTML('beforeend', '<div class="st-row"><button type="button" data-a="copy">Скопировать</button><button type="button" data-a="again">Другой вариант</button></div>');
     b.onclick = async (ev) => {
       const a = ev.target.closest('[data-a]')?.dataset.a; if (!a) return;
       if (a === 'copy') { try { await navigator.clipboard.writeText([t.title, ...t.out.map((p) => p.replace(/^\?(.*)\|(.*)$/, '$1 (Ответ: $2)'))].join('\n\n')); toast('Сказка скопирована'); } catch { toast('Не удалось скопировать. Выделите текст вручную'); } }
       else if (a === 'again') $('form').requestSubmit();
-      else toast('В макете это пока не подключено');
     };
     busy = false; done = true; $('live').textContent = 'Сказка готова'; ready();
   }, 1600);
