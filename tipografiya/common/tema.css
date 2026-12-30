@@ -1,0 +1,48 @@
+/* Оформление со страницы сказок, без снега: цвета, шрифты, отступы и радиусы те же. Подключается последним */
+html { background: #07080c; }
+body { background: linear-gradient(#0b0d13, #07080c 900px); --bg: #07080c; --text: #dfe1e7; --surface: #161922; --surface-2: #1d212b; --surface-3: #161922; --field: #1d212b; --border: #292e3a; --muted: #a9aebb; --faint: #a9aebb; color: var(--text); }
+.t, .t-dlg { --panel: #161922; --line2: #292e3a; }
+.min-h-dvh { background: none; } .min-h-dvh > footer { background: #07080cb3; }
+.t { max-width: 1040px; padding: 0 16px 32px; }
+
+/* Верх: заголовок, карусель, форма */
+.t-top, .t-tabs[hidden] + .t-top { padding: 32px 0 20px; }
+.t h1 { font-size: clamp(27px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -.02em; } .t-top p { margin-top: 16px; font-size: 14px; line-height: 1.45; }
+.t-exs { margin-bottom: 24px; } .t-dots button::before { background: #4f5566; }
+.t-car button b { display: none; }
+.t-car.tall button b { position: absolute; inset: auto 0 0; display: block; padding: 72px 22px 20px; background: linear-gradient(transparent, #07080ce6); color: var(--text); font-size: 20px; font-weight: 700; line-height: 1.25; text-align: left; transition: opacity .3s; } .t-car.tall button:not([data-pos="0"]) b { opacity: 0; }
+.t-exs:has(.tall) .t-cap { display: none; } .t-exs:has(.tall) .t-dots { margin-top: 6px; }
+@media (min-width: 760px) { .t-exs, .t-exs:has(.tall) { --w: 340px; --a: 222px; --b: 388px; } .t-exs:not(:has(.tall)) { --w: 400px; --a: 230px; --b: 368px; } }
+@media (min-width: 760px) and (max-width: 1039px) { .t-exs, .t-exs:has(.tall) { --w: 300px; --a: 180px; --b: 262px; } }
+
+/* Панель: фон темнее всего, блок светлее, поля ещё светлее */
+.t-shop { border-color: var(--border); border-radius: 20px; background: var(--surface); }
+.ui-form { padding: 16px; } .ui-tile { min-height: 58px; padding: 7px 12px; } .ui-tile:hover, .ui-prompt:hover { border-color: #3d4456; } .ui-lab { font-size: 12px; }
+@media (min-width: 760px) { .ui-tile :is(input[type=text], button[role=combobox]) { font-size: 15px; } } .ui-tile input::placeholder, .ui-prompt textarea::placeholder { color: #a9aebb; }
+.ui-prompt { border-radius: 16px; } .ui-add { border-color: #343a49; background: #252a36; font-size: 14px; } .ui-add:hover { border-color: #454c5f; background: #2d3240; } .ui-go { padding: 0 20px; font-size: 15px; font-weight: 600; }
+.ui-pop { border-color: #3a4050; border-radius: 14px; background: #252a36; --muted: #b9bdc8; } .ui-pop [role=option]:hover, .ui-pop .on { background: #323847; }
+.t-hist { background: none; border-color: var(--border); } .t-thumb, .t-pic { background: #1d212b; } button.t-thumb:hover, .t-tools button:hover { background: #252a36; } .t-thumb.busy { background-image: linear-gradient(100deg, #1d212b 35%, #323847 50%, #1d212b 65%); }
+
+/* Разделы под формой */
+#blocks section { margin-top: 64px; }
+.t #blocks h2, .t #blocks section > h2, .t #blocks .t-head h2 { font: 700 28px/1.25 Manrope, Arial, sans-serif; letter-spacing: -.02em; text-transform: none; }
+.t-head, #blocks .t-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 20px; } #blocks .t-text > h2 { margin-bottom: 16px; } #blocks :is(.t-note, .t-steps p, .t-text > div, blockquote) { color: #c0c4ce; font-size: 16px; line-height: 1.55; } #blocks h3 { font-size: 18px; line-height: 1.3; }
+.t-steps li, .t-who li, .t-reqs article, .t-about > div, .t-text details { border-color: var(--border); border-radius: 20px; background: var(--surface); }
+.t-steps { gap: 16px; } .t-steps h3 { gap: 12px; padding: 16px 20px; } .t-steps h3::before { flex: none; border-color: #53eafd4d; border-radius: 10px; background: none; font: 700 16px/1 Manrope, Arial, sans-serif; } .t-steps img { aspect-ratio: 16/9; } .t-steps p { padding: 16px 20px 20px; }
+.t-cta { display: block; min-height: 48px; margin: 24px auto 0; padding: 0 28px; border-radius: 12px; box-shadow: none; }
+.t-who { gap: 16px; } #blocks .t-who h3 { font-size: 16px; } .t-who p { margin-top: 4px; } .t-who svg { width: 28px; height: 28px; margin-bottom: 14px; }
+/* Примеры: фото сверху, под ним запрос */
+.t-reqs, .t-reqs.tall { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.t-reqs article, .t-reqs.tall article { display: flex; flex-direction: column; } .t-reqs img, .t-reqs.tall img { flex: none; width: 100%; height: auto; min-height: 0; aspect-ratio: 5/4; object-position: 50% 58%; } .t-reqs.tall img { aspect-ratio: 1; }
+.t-reqs article > div, .t-reqs.tall article > div { flex: 1; justify-content: flex-start; gap: 6px; padding: 14px 16px 10px; } #blocks .t-reqs h3 { font-size: 17px; font-weight: 600; } .t-tag { padding: 0; border: 0; font: 400 14px/1.4 Manrope, Arial, sans-serif; letter-spacing: 0; text-transform: none; }
+.t-reqs button { min-height: 44px; margin-top: auto; padding: 0; border: 0; border-radius: 6px; font-size: 16px; } .t-reqs button:hover { background: none; color: var(--accent-hover); }
+.t-about > div { padding: 24px; } .t-text details { padding: 0 20px; } .t-text details + details { margin-top: 12px; } .t-text summary { padding: 18px 0; font-size: 16px; } .t-text details p { padding-bottom: 18px; }
+#pricing article { padding: 24px; border-radius: 20px; background-color: var(--surface); }
+@media (min-width: 960px) { #pricing > .grid { gap: 12px; } #pricing > .grid > article { display: grid; grid-template-rows: subgrid; grid-row: span 6; align-content: start; row-gap: 20px; } #pricing article > ul { align-content: start; } }
+
+@media (max-width: 1023px) { .t-reqs, .t-reqs.tall { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 759px) {
+  .t-top, .t-tabs[hidden] + .t-top { padding: 24px 0 18px; } .ui-form { padding: 10px; } .ui-lab { font-size: 11px; } .ui-tile { padding: 7px 8px 7px 10px; }
+  #blocks section { margin-top: 48px; } .t #blocks h2, .t #blocks section > h2, .t #blocks .t-head h2 { font-size: 24px; } .t-who svg { margin: 0; }
+}
+@media (max-width: 599px) { .t-reqs, .t-reqs.tall { grid-template-columns: 1fr; gap: 12px; } .t-reqs img, .t-reqs.tall img { aspect-ratio: 16/10; } }

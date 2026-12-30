@@ -18,14 +18,14 @@
 .t-tabs a:hover { color: var(--text); }
 .t-tabs a[aria-current] { color: var(--text); border-color: var(--accent); }
 .t-tabs a:focus-visible { outline-offset: -3px; }
-.t-top { display: grid; gap: 10px 48px; padding: 28px 0 24px; }
+.t-top { padding: 28px 0 24px; text-align: center; } .t-top p { max-width: 36em; margin: 12px auto 0; text-wrap: balance; }
 
 /* Мастерская: параметры и история */
 .t-shop { display: grid; border: 1px solid var(--border); border-radius: 20px; overflow: clip; background: var(--surface); scroll-margin-top: 80px; }
 .t-hist { min-width: 0; border-top: 1px solid var(--border); background: var(--bg); scroll-margin-top: 72px; }
 .t-stick { display: grid; gap: 14px; padding: 20px 16px; align-content: start; }
 .t-hh { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; margin: -8px 0; }
-.t .t-hh h2, .t .t-part { font: 700 18px/1.3 Manrope, Arial, sans-serif; letter-spacing: 0; }
+.t .t-hh h2 { font: 700 18px/1.3 Manrope, Arial, sans-serif; letter-spacing: 0; }
 #undo { min-height: 40px; color: var(--accent); font-size: 14px; font-weight: 700; }
 .t-kinds { flex: none; width: 100%; min-height: 42px; padding: 0 34px 0 12px; border: 1px solid #3a3a42; border-radius: 10px; font: 600 14px Manrope, Arial, sans-serif; color: var(--text); }
 .t-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 20px 12px; align-content: start; }
@@ -40,57 +40,18 @@ button.t-thumb:hover { background: #33333c; }
 .t-tools { display: flex; margin: 2px 0 0 -10px; }
 .t-tools button { display: grid; place-items: center; width: 42px; height: 40px; border-radius: 10px; color: var(--muted); }
 .t-tools button:hover { color: var(--text); background: #26262d; }
-/* Лента примеров над формой */
-.t-exs { margin-bottom: 20px; } .t-exs p { margin-bottom: 12px; color: var(--muted); font-size: 14px; } .t-exs b { margin-right: 8px; color: var(--text); font-size: 16px; }
-.t-strip { display: flex; gap: 10px; margin: 0 -16px; padding: 3px 16px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 16px; }
-.t-strip button { flex: 1 0 104px; height: 136px; border-radius: 14px; overflow: hidden; scroll-snap-align: start; transition: translate .2s; }
-.t-strip button:hover { translate: 0 -3px; } .t-strip button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+
 .t-view { display: flex; padding: 3px; border-radius: 10px; background: var(--field); }
 
-/* Форма */
-.t-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 40px; align-content: start; padding: 20px 16px 0; min-width: 0; }
-.t-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 10px; align-content: start; min-width: 0; }
-.t-col + .t-col { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
-.t-col > :is(fieldset, .t-part, .t-own, .t-logo), .t-do { grid-column: 1/-1; min-width: 0; }
-.t-part:not(:first-child) { margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--border); }
-.t-opts.n { display: grid; grid-template-columns: repeat(3, 1fr); } .t-opts.n label { justify-content: center; }
-/* Кнопка всегда под рукой, пока видны параметры */
-.t-do { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 24px -16px 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--border); }
 .t-go small, .t-big small { margin-left: 6px; font-size: 14px; font-weight: 600; opacity: .75; white-space: nowrap; }
-.t-jump { padding: 0 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; font-weight: 700; }
-.t-free { grid-column: 1/-1; }
-.t-f { display: grid; gap: 6px; min-width: 0; align-content: start; }
-.t-f.wide { grid-column: 1/-1; }
-.t-form :is(.lab, legend) { display: block; padding: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
-.t-form fieldset > legend { margin-bottom: 8px; }
-.t-form :is(input[type=text], textarea) { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #3a3a42; border-radius: 10px; background: var(--field); color: var(--text); font: 500 16px/1.4 Manrope, Arial, sans-serif; }
+
 .t-kinds { appearance: none; padding-right: 34px; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23b4b4bb' stroke-width='2'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center; }
-.t-form textarea { resize: vertical; display: block; }
-.t-form ::placeholder { color: #85858e; opacity: 1; }
-.t-form [aria-invalid=true] { border-color: var(--danger); }
+
 .t-err { color: #ff8b8b; font-size: 14px; }
-.t-opts { display: flex; flex-wrap: wrap; gap: 6px; }
-.t-opts label { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
-.t-opts label:hover { border-color: #55555f; }
-.t-opts label:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, transparent); }
-.t-opts label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.t-opts input { position: absolute; opacity: 0; pointer-events: none; }
-.t-opts.st { display: grid; grid-template-columns: 1fr 1fr; }
-.t-opts.st label { padding: 4px 8px 4px 4px; min-height: 52px; }
-.t-opts.st span { flex: none; width: 42px; height: 42px; border-radius: 6px; overflow: hidden; background: var(--table); padding: 3px; }
-.t-opts.st span > svg { width: 100%; height: 100%; }
-.t-opts.co { gap: 6px 0; }
-.t-opts.co label:first-child { margin-right: 4px; }
-.t-opts.co label[title] { width: 38px; border-color: transparent; padding: 0; justify-content: center; border-radius: 50%; }
-.t-opts.co i { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%); }
-.t-opts.sz { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
-.t-opts.sz label { flex-direction: column; justify-content: center; gap: 0; padding: 7px 4px; text-align: center; line-height: 1.35; }
-.t-opts.sz small { color: var(--muted); font-size: 13px; font-weight: 500; }
-.t-logo { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 15px; font-weight: 600; }
+
 .t-go { min-height: 54px; padding: 0 22px; border-radius: 12px; background: var(--accent); color: var(--accent-fg); font-size: 17px; font-weight: 800; }
 .t-go:hover { background: var(--accent-hover); }
 .t-go:disabled { opacity: .55; }
-.t-free { text-align: center; font-size: 14px; color: var(--muted); }
 
 /* Светлая витрина: одна и та же подложка под всеми листами страницы */
 .t-lay { display: grid; place-items: center; padding: 22px; border-radius: 14px; background: var(--table); overflow: hidden; }
@@ -118,40 +79,19 @@ button.t-thumb:hover { background: #33333c; }
 .t-dlg h2 { font-size: 22px; font-weight: 800; line-height: 1.25; } .t-dlg p { margin: 10px 0 20px; color: var(--muted); line-height: 1.55; }
 .t-dlg button { display: block; width: 100%; min-height: 48px; border-radius: 12px; font-weight: 700; } .t-dlg #dlgGo { background: var(--accent); color: var(--accent-fg); } .t-dlg #dlgX { margin-top: 6px; color: var(--muted); }
 
-@media (max-width: 699px) { .t-opts.co label:not([title]) { flex: 1 0 100%; justify-content: center; } .t-opts.co { justify-content: space-between; } }
 @media (min-width: 700px) {
   .t { padding-inline: 28px; } .t-tabs { margin-inline: 0; padding-inline: 0; } .t-tabs a:first-child { margin-left: 0; }
   .t-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; } .t-grid .t-lay { padding: 24px; }
   .t-steps, .t-reqs, .t-reqs.tall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .t-form { padding: 24px 24px 0; } .t-do { margin-inline: -24px; padding-inline: 24px; } .t-stick { padding: 24px; } .t-opts.st { grid-template-columns: repeat(3, 1fr); }
+    .t-stick { padding: 24px; }
 }
 @media (min-width: 1000px) {
-  .t-top { grid-template-columns: 1.25fr 1fr; align-items: end; }
-  .t-jump { display: none; }
-  .t-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .t-col + .t-col { margin: 0; padding: 0; border: 0; }
-  .t-do { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; } .t-do .t-free { grid-column: 1; text-align: left; } .t-do .t-go { grid-column: 2 !important; }
-  .t-strip { margin: 0 -4px; padding-inline: 4px; scroll-padding: 4px; } .t-strip button { height: 152px; }
+
   .t-list { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 24px 20px; }
   .t-head { grid-template-columns: 1fr 1.6fr; }
   .t-grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); } .t-grid.five .t-lay { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .t *, .t *::before { animation: none !important; transition: none !important; } }
-
-/* Размер: готовые варианты */
-.t-pre { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.t-pre button { display: grid; justify-items: center; padding: 9px 2px 8px; border: 1px solid var(--border); border-radius: 10px; line-height: 1.35; }
-.t-pre button:hover { border-color: #55555f; }
-.t-pre button[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, transparent); }
-.t-pre span { display: grid; place-items: center; height: 32px; margin-bottom: 4px; }
-.t-pre i { border: 1.5px solid var(--muted); border-radius: 3px; background: #ffffff14; }
-.t-pre [aria-pressed=true] i { border-color: var(--accent); }
-.t-pre b { font-size: 13px; font-weight: 600; white-space: nowrap; } .t-pre small { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.t-opts.sh { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.t-opts.co #own i { background: conic-gradient(#f44, #fc3, #4c5, #3cf, #64f, #f4a, #f44); }
-.t-own { display: grid; grid-template-columns: 52px 104px minmax(0, 1fr); align-items: center; gap: 10px; margin-top: -8px; font-size: 14px; line-height: 1.35; color: var(--muted); }
-.t-own input[type=color] { width: 52px; height: 46px; padding: 0; border: 1px solid #3a3a42; border-radius: 10px; background: none; cursor: pointer; overflow: hidden; }
-.t-own input::-webkit-color-swatch-wrapper { padding: 0; } .t-own input::-webkit-color-swatch { border: 0; }
-
 
 /* Большой просмотр из истории */
 .t-big { width: min(980px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto; }
@@ -165,34 +105,16 @@ button.t-thumb:hover { background: #33333c; }
 .t-big button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (min-width: 800px) { .t-big[open] { display: grid; grid-template-columns: minmax(0, 1fr) 360px; } .t-pic { height: min(620px, calc(100dvh - 34px)); padding: 40px; } .t-info { overflow: auto; max-height: min(620px, calc(100dvh - 34px)); } }
 @media (max-width: 999px) { .t-list { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
-@media (max-width: 480px) { .t-do .t-go { padding: 0 8px; font-size: 16px; line-height: 1.25; } .t-do .t-go small { display: block; margin: 0; } }
-.t-go:has(+ [hidden]) { grid-column: 1/-1; }
 
-/* Строка с подсказками */
-@media (min-width: 1000px) and (max-width: 1239px) { .t-form { column-gap: 28px; } .t-do { gap: 28px; } .t-opts.st { grid-template-columns: 1fr 1fr; } .t-opts.co label:first-child { flex: 1 0 100%; justify-content: center; margin: 0; } .t-pre b { font-size: 12.5px; } }
-@media (max-width: 374px) { .t-opts.st { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t-opts.st label { gap: 6px; font-size: 13px; padding-right: 4px; } .t-opts.st span { width: 36px; height: 36px; } }
-@media (max-width: 374px) { .t-opts.sh label { padding: 0 6px; gap: 6px; font-size: 13px; } }
+.t-go:has(+ [hidden]) { grid-column: 1/-1; }
 
 /* Заголовки как на главной Sindikat: заглавные, главное слово бирюзовое */
 .t h1, .t section > h2, .t .t-head h2 { text-transform: uppercase; letter-spacing: -.03em; }
 .t h1 { font-weight: 800; font-size: clamp(25px, 3.5vw, 50px); line-height: 1.08; }
 .t h1 span { display: block; color: var(--accent); }
 
-/* Главное поле: описание рисунка и картинка к нему */
-.t-prompt { border: 1px solid #3a3a42; border-radius: 14px; background: var(--field); overflow: hidden; }
-.t-prompt:focus-within { border-color: var(--accent); }
-.t-form .t-prompt textarea { min-height: 190px; padding: 14px; border: 0; border-radius: 0; background: none; line-height: 1.5; resize: vertical; outline: none; }
-.t-pics { display: flex; align-items: center; gap: 10px; padding: 0 8px 8px; }
-#logo { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px 0 11px; border-radius: 10px; background: #ffffff12; font-size: 14px; font-weight: 600; text-align: left; } #logo svg { flex: none; color: var(--accent); } #logo:hover { background: #ffffff20; }
-.t-pic1 { position: relative; flex: none; width: 52px; height: 52px; } .t-pic1 img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; background: #fff; }
-.t-pic1 button { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 17px; line-height: 1; } .t-pic1 button::after { content: ""; position: absolute; inset: -9px; }
-.t-prompt:has(.t-pic1:not([hidden])) .t-pics { padding-top: 8px; }
-
-/* Размер сворачивается: в закрытом виде видно, что выбрано */
-.t-part + fieldset:has(.sh) legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
 /* Фото-примеры */
-.t-strip img, .t-lay.pack img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.t-lay.pack img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Шесть шагов: подзаголовок, картинка, текст. Строки карточек выровнены между собой */
 .t-steps { display: grid; gap: 20px; list-style: none; counter-reset: s; }
@@ -200,9 +122,6 @@ button.t-thumb:hover { background: #33333c; }
 .t-steps h3 { display: flex; align-items: center; gap: 10px; padding: 16px 20px; } .t-steps h3::before { content: counter(s); color: var(--accent); font: 800 22px/1 Unbounded, Arial, sans-serif; }
 .t-steps img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; } .t-steps p { padding: 16px 20px 20px; color: var(--muted); font-size: 16px; line-height: 1.55; }
 .t-cta { margin-top: 36px; }
-
-/* Кому подойдёт и примеры с запросом */
-
 
 .t-reqs { display: grid; gap: 20px; } .t-reqs article { display: grid; align-content: start; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--surface); } .t-reqs img { display: block; width: 100%; height: auto; aspect-ratio: 5/4; object-fit: cover; }
 .t-reqs article > div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px; } .t-tag { color: var(--muted); font-size: 14px; } .t-reqs h3 { font-size: 20px; } .t-reqs blockquote { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
@@ -222,7 +141,7 @@ button.t-thumb:hover { background: #33333c; }
 .t-reqs { gap: 12px; } .t-reqs article { border-radius: 16px; } .t-reqs img, .t-reqs.tall img { aspect-ratio: 16/10; object-position: 50% 65%; } .t-reqs article > div { gap: 5px; padding: 16px; } #blocks .t-reqs h3 { font-size: 17px; } .t-reqs button { margin-top: 6px; font-size: 14px; }
 .t-about > div { padding: 20px; } .t-text summary { padding: 13px 0; font-size: 16px; } .t-text details { padding: 0 16px; border-radius: 14px; } .t-text details + details { margin-top: 8px; } .t-text details p { padding-bottom: 14px; }
 @media (min-width: 760px) {
-  
+
   .t-reqs article, .t-reqs.tall article { grid-template: minmax(212px, auto)/ 40% minmax(0, 1fr); } .t-reqs img, .t-reqs.tall img { width: 100%; height: 0; min-height: 100%; aspect-ratio: auto; } .t-reqs article > div, .t-reqs.tall article > div { padding: 16px 20px; justify-content: center; }
 }
 .t-reqs.tall img { object-position: 50% 58%; }
@@ -232,3 +151,5 @@ button.t-thumb:hover { background: #33333c; }
 .t-who svg { display: block; width: 34px; height: 34px; margin-bottom: 16px; fill: none; stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 760px) { .t-who { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 759px) { .t-who { gap: 12px; } .t-who li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; padding: 18px; } .t-who svg { margin: 0; } }
+/* Заголовок на компьютере в одну строку, на телефоне главное слово с новой */
+@media (min-width: 760px) { .t h1 span { display: inline; } }
