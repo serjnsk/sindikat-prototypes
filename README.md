@@ -10,6 +10,7 @@
 | [Видео](https://serjnsk.github.io/sindikat-prototypes/video/) | `video/` |
 | [Мои работы](https://serjnsk.github.io/sindikat-prototypes/library/) | `library/` |
 | [Алерт подарочной подписки](https://serjnsk.github.io/sindikat-prototypes/gift-alert/) | `gift-alert/` |
+| [Генератор этикеток](https://serjnsk.github.io/sindikat-prototypes/tipografiya/etiketki/) | `tipografiya/` |
 
 Папка [`next/`](https://serjnsk.github.io/sindikat-prototypes/next/) — админка целиком, статическая копия сборки сайта. Руками её не правим. Пользователи, платежи и все цифры в ней вымышлены.
 
