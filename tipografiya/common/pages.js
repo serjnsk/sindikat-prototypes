@@ -35,9 +35,9 @@ const PAGES = {
     make: 'Создать этикетку', file: 'etiketka', main: 'name', other: 'На товаре',
     draw: ART.flat, scene: ART.scene, ratio: ART.size, unit: { many: 'этикеток', cost: 3, note: 'для печати до 8 см' },
     state: { what: '', style: 'Ботаника', color: 'Под тему', shape: 'Прямоугольная', w: 64, h: 80 },
-    fields: [{ type: 'text', k: 'name', t: 'Название', ph: 'Дедова пасека', max: 32 }, { type: 'text', k: 'what', t: 'Какой товар', ph: 'Мёд', max: 40 }, { type: 'text', k: 'brand', t: 'Производитель', ph: 'Село Берёзовка', max: 28 }, { type: 'text', k: 'weight', t: 'Вес или объём', ph: '500 г', max: 16 },
-      ...WORDS('sub'), { type: 'word', k: 'extra', into: 'weight', sep: ' · ' },
-      ...LOOK, { type: 'shape', k: 'shape', t: 'Форма', list: ART.shapes }, mm('Размер этикетки, мм', [['Банка', 64, 80], ['Бутылка', 90, 120], ['Соус', 90, 60], ['Крышка', 60, 60], ['Пакет', 100, 150], ['Коробка', 150, 100], ['Лента', 140, 35], ['Бирка', 45, 80]]), WISH('Что нарисовать? Например: крупные соты, с них стекает мёд. Фон кремовый, шрифт как в старой книге. Подпись: липовый мёд')],
+    fields: [{ type: 'text', k: 'name', t: 'Название', ph: 'Дедова пасека', max: 32 }, { type: 'text', k: 'what', t: 'Какой товар', ph: 'Мёд', max: 40 }, { type: 'text', k: 'extra', t: 'Отметка', ph: 'Ручная работа', max: 24, into: 'weight', sep: ' · ' }, { type: 'text', k: 'weight', t: 'Вес или объём', ph: '500 г', max: 16 },
+      ...WORDS('sub', 'brand'),
+      ...LOOK, { type: 'shape', k: 'shape', t: 'Форма', list: ART.shapes }, mm('Размер этикетки, мм', [['Банка', 64, 80], ['Бутылка', 90, 120], ['Соус', 90, 60], ['Крышка', 60, 60], ['Пакет', 100, 150], ['Коробка', 150, 100], ['Лента', 140, 35], ['Бирка', 45, 80]]), WISH('Что нарисовать? Например: крупные соты, с них стекает мёд. Фон кремовый, шрифт как в старой книге. Надписи: липовый мёд, село Берёзовка')],
     first: 'honey', slides: ['honey', 'olya', 'coffee', 'sauce', 'gift', 'lemonade', 'cream', 'tea', 'bread', 'candle', 'jam', 'yolka', 'soap'],
     items: {
       honey: { what: 'Мёд', name: 'Дедова пасека', sub: 'Липовый мёд', weight: '500 г', brand: 'Село Берёзовка', style: 'Ботаника', shape: 'Прямоугольная' },
