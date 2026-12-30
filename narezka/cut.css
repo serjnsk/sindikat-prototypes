@@ -50,7 +50,7 @@
 .ph-line i { display: block; height: 100%; background: #fff; transform: scaleX(.35); transform-origin: left; }
 /* Пока вместо видео фото: в среднем телефоне кадр медленно приближается, полоска идёт */
 @media (prefers-reduced-motion: no-preference) {
-  .ct-show .ln-slide[data-pos="0"] .ph-line i { animation: ph-l 2.2s linear infinite; }
+  .ct-show .ln-slide[data-pos="0"] .ph-line i { animation: ph-l 2s linear forwards; }
   .ct-show .ln-slide[data-pos="0"] .cp-m > * { will-change: scale; animation: ph-z 9s ease-in-out infinite alternate; }
 }
 @keyframes ph-l { from { transform: scaleX(0); } to { transform: none; } }

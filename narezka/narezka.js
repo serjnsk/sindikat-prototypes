@@ -65,15 +65,14 @@ function phone(c) {
 
 // Карусель из трёх телефонов: просто показ, листается сама и не нажимается
 const N = CUT.slides.length;
-let cur = 0, still = false;
+let cur = 0;
 function slide(i) {
   cur = i % N;
   [...$('car').children].forEach((b, j) => { let d = (j - cur + N) % N; if (d > N / 2) d -= N; b.dataset.pos = d; });
 }
 $('car').replaceChildren(...CUT.slides.map((c) => { const b = el('span', 'ln-slide'); b.append(phone(c)); return b; }));
-$('car').onpointerenter = (e) => { still = e.pointerType === 'mouse'; };
-$('car').onpointerleave = () => { still = false; };
-if (!calm.matches) setInterval(() => { if (!document.hidden && !still) slide(cur + 1); }, 2200);
+// Полоска в среднем телефоне дошла до конца – выезжает следующий. Скорость задаёт ph-l в cut.css
+$('car').onanimationend = (e) => { if (e.animationName === 'ph-l') slide(cur + 1); };
 
 // Источник: ссылка или файл
 let opened = false, source = null, reg = false, busy = false, used = false, result = null, run = 0;
