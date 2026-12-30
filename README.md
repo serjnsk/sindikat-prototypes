@@ -12,6 +12,7 @@
 | [Промпт внизу, чаты и проекты](https://serjnsk.github.io/sindikat-prototypes/prompt-bottom/) | `prompt-bottom/` |
 | [Алерт подарочной подписки](https://serjnsk.github.io/sindikat-prototypes/gift-alert/) | `gift-alert/` |
 | [Генератор сказок](https://serjnsk.github.io/sindikat-prototypes/skazki/) | `skazki/` |
+| [Генератор этикеток](https://serjnsk.github.io/sindikat-prototypes/tipografiya/etiketki/) | `tipografiya/` |
 
 Папка [`next/`](https://serjnsk.github.io/sindikat-prototypes/next/) — админка целиком, статическая копия сборки сайта. Руками её не правим. Пользователи, платежи и все цифры в ней вымышлены.
 
