@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru" class="F9Z3CG_variable NPSK0W_variable _5d7fsW_variable"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>Библиотека компонентов Sindikat</title>
+<link rel="stylesheet" href="../common/assets/1vqabvua4ym2_.css"/><link rel="stylesheet" href="../common/assets/2y3x-qu3ipf9p.css"/><link rel="stylesheet" href="../common/assets/37jyloec6au1i.css"/><link rel="icon" href="../common/assets/674d67aa-7790-4db8-a9f9-b6be54b81883.png"/><link rel="stylesheet" href="../common/stol.css"/><link rel="stylesheet" href="../common/sindikat.css"/><link rel="stylesheet" href="../common/komponenty.css"/><link rel="stylesheet" href="../common/tema.css"/>
+<style>main.t { max-width: 1100px; margin: 0 auto; padding: 40px 16px 80px; } main.t > section { margin-top: 48px; } main h2 { margin-bottom: 6px; } main code { color: var(--accent); font-size: 14px; } main .t-note { margin-bottom: 16px; } .box { border-radius: 24px; background: var(--surface); }</style></head>
+<body><main class="t"><h1>Библиотека <span>компонентов</span></h1><p class="t-note" style="margin-top:12px">Готовые детали для посадочных. Сначала берём отсюда, новую деталь добавляем сюда же. Код: <code>common/komponenty.js</code> и <code>common/komponenty.css</code></p>
+<section><h2>Плитки формы</h2><p class="t-note"><code>UI.input</code> – короткое поле, <code>UI.select</code> – выпадающий список. В списке может быть картинка, кружок цвета или пояснение</p><form class="ui-form box" id="tiles"></form></section>
+<section><h2>Описание и главная кнопка</h2><p class="t-note"><code>UI.prompt</code> – всё, что не поместилось в плитки, человек пишет одним текстом</p><form class="ui-form box" id="ask"></form></section>
+<section><h2>Карусель примеров</h2><p class="t-note"><code>UI.slider</code> – листается пальцем, точками и нажатием на боковую карточку</p><div class="t-exs"><div id="car" class="tall"></div></div></section>
+<section><h2>Кнопки</h2><p class="t-note"><code>ui-go</code> – в форме, <code>t-go t-cta</code> – на странице</p><p style="display:flex;gap:16px;flex-wrap:wrap"><button type="button" class="ui-go" style="margin:0">Создать</button><button type="button" class="t-go t-cta" style="margin:0">Создать свою этикетку</button></p></section>
+</main>
+<script src="../common/art.js"></script><script src="../common/formats.js"></script><script src="../common/pages.js"></script><script src="../common/komponenty.js"></script>
+<script>
+const tiles = document.getElementById('tiles'), s = { style: 'Крафт', color: 'Зелёные', count: 1 };
+tiles.innerHTML = `<div class="ui-tiles">${UI.input({ k: 'name', t: 'Название', ph: 'Дедова пасека', max: 32 })}${UI.select({ k: 'style', t: 'Стиль' })}${UI.select({ k: 'color', t: 'Цвета' })}${UI.select({ k: 'count', t: 'Сколько вариантов' })}</div>`;
+UI.lists(tiles, {
+  style: { list: () => STYLES.map((v) => ({ v, t: v, pic: STYLE_PIC[v] })), get: () => s.style, set: (v) => { s.style = v; } },
+  color: { list: () => ART.colors.map((v) => ({ v, t: v, pic: `<i class="ui-dot" style="--a:${ART.PAL[v].a};--b:${ART.PAL[v].b}"></i>` })), get: () => s.color, set: (v) => { s.color = v; } },
+  count: { list: () => [1, 2, 3].map((v) => ({ v, t: String(v), note: `${v * 3} кредит${v === 1 ? 'а' : 'ов'}` })), get: () => s.count, set: (v) => { s.count = v; } },
+});
+document.getElementById('ask').innerHTML = UI.prompt({ k: 'wish', t: 'Описание', ph: 'Что написать и что нарисовать?', add: 'Добавить логотип или фото' });
+document.getElementById('go').textContent = 'Создать';
+document.querySelectorAll('form').forEach((f) => { f.onsubmit = (e) => e.preventDefault(); });
+const car = UI.slider(document.getElementById('car'), { cards: PAGES.etiketki.slides.slice(0, 10).map((k) => { const it = PAGES.etiketki.items[k]; return { pic: `<img src="../common/primery/etiketki-${k}.webp" alt="" draggable="false"/>`, title: it.name, note: `${it.what} · ${it.style}` }; }), take: (i) => car.mark(i) });
+</script></body></html>

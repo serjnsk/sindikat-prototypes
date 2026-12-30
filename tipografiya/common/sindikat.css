@@ -1,53 +1,15 @@
 /* Вид самого sindikat.ai: размеры, рамки и цвета сняты с главной и со страницы создания фото. Подключается после stol.css */
 .t, .t-dlg { --mono: "JetBrains Mono", ui-monospace, Menlo, monospace; --panel: #1a1a1e; --line2: #ffffff0f; --on: color-mix(in srgb, var(--accent) 10%, var(--field)); }
 
-/* Лента примеров, как карточки на главной: фото, метка, подпись на затемнении */
-.t-exs { position: relative; } .t-strip { gap: 16px; }
-.t-strip button { position: relative; flex: 0 0 70%; display: flex; flex-direction: column; height: auto; border-radius: 20px 20px 6px 6px; overflow: visible; text-align: left; }
-.t-strip button:hover { translate: none; } .t-strip button:hover span { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
-.t-strip button[aria-pressed=true] { box-shadow: none; } .t-strip button[aria-pressed=true] span { border-color: var(--accent); outline: 1px solid var(--accent); }
-/* Фото целиком, слова под ним. Высокие фото (tall) – у тем, где снят сам товар */
-.t-strip span { display: block; width: 100%; aspect-ratio: 5/4; overflow: hidden; border: 1px solid var(--border); border-radius: 20px; transition: border-color .3s; } .t-strip.tall span { aspect-ratio: 1; } .t-strip.tall button { flex-basis: 46%; }
-.t-strip img { transition: scale .5s; } .t-strip button:hover img { scale: 1.04; }
-.t-strip :is(b, small) { display: block; width: 100%; margin: 0; padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .t-strip b { padding-top: 11px; color: var(--text); font-size: 16px; font-weight: 700; line-height: 1.3; } .t-strip small { padding-bottom: 2px; color: var(--muted); font-size: 13px; line-height: 1.45; }
-.t-nav button { position: absolute; z-index: 3; top: calc(50% - 10px); display: none; place-items: center; width: 44px; height: 44px; margin-top: -22px; border: 1px solid var(--border); border-radius: 50%; background: #0a0a0bd9; } .t-nav button:first-child { left: -14px; } .t-nav button:last-child { right: -14px; }
-.t-nav button:hover { color: var(--accent); border-color: var(--accent); }
-@media (hover: hover) and (min-width: 700px) { .t-nav button:not(:disabled) { display: grid; } }
-@media (min-width: 700px) { .t-strip button { flex-basis: 31%; } .t-strip.tall button { flex-basis: 23%; } }
-@media (min-width: 1000px) { .t-strip button { flex-basis: 23%; } .t-strip.tall button { flex-basis: 18%; } }
+.min-h-dvh { overflow-x: clip; }
 
 /* Панель создания */
 .t-shop { border-color: var(--line2); border-radius: 24px; background: var(--panel); }
-.t-do { background: var(--panel); border-top-color: var(--line2); }
-.t-col { gap: 10px; } .t-part:not(:first-child) { border-color: var(--line2); }
-.t-form :is(.lab, legend) { color: var(--faint); font: 500 11px/16px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.t-form .t-f.wide > .lab { font: 500 15px/1.45 Manrope, Arial, sans-serif; letter-spacing: 0; text-transform: none; color: var(--muted); }
-/* Поле – плитка с подписью внутри, как «Модель», «Формат», «Качество» */
-.t-col > label.t-f:not(.wide) { gap: 0; padding: 9px 14px 0; border: 1px solid var(--border); border-radius: 14px; background: var(--field); cursor: text; }
-.t-col > label.t-f:not(.wide):hover, .t-prompt:hover { border-color: #3a3a42; } .t-col > label.t-f:not(.wide):focus-within, .t-prompt:focus-within { border-color: var(--accent); }
-.t-col > label.t-f:not(.wide):has([aria-invalid=true]) { border-color: var(--danger); }
-.t-col > label.t-f:not(.wide) input[type=text] { min-height: 32px; padding: 0 0 7px; border: 0; background: none; outline: none; } .t-col > label.t-f:not(.wide) .t-err { padding-bottom: 8px; }
-.t-prompt, .t-form .t-f.wide > textarea { border-color: var(--border); border-radius: 14px; } .t-form ::placeholder { color: #8f8f98; }
-.t-pics { padding: 0 10px 10px; } #logo { flex: 1; justify-content: center; min-height: 52px; border: 1px dashed #45454e; border-radius: 12px; background: none; } #logo:hover { border-color: var(--accent); background: none; }
-.t-own input { border-color: var(--border); border-radius: 12px; }
-
-/* Выбор: рамка, лёгкая заливка и галочка */
-.t-opts, .t-pre { gap: 8px; } .t-opts label, .t-pre button { border-radius: 14px; background: var(--field); } .t-opts label { font-size: 15px; }
-.t-opts label:hover, .t-pre button:hover { border-color: #3a3a42; }
-.t-opts label:has(:checked), .t-pre button[aria-pressed=true] { border-color: var(--accent); background: var(--on); }
-.t-opts:is(.st, .sh) label:has(:checked)::after, .t-opts.co label:not([title]):has(:checked)::after { content: ""; flex: none; width: 20px; height: 20px; margin-left: auto; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230b0c0c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.8 10.4 2.8 2.8 5.6-6'/%3E%3C/svg%3E"); }
-.t-opts.st label { min-height: 58px; padding: 6px 10px 6px 6px; } .t-opts.st span { width: 44px; height: 44px; border-radius: 9px; } .t-opts.st label:has(:checked)::after { position: absolute; left: 34px; top: 33px; box-shadow: 0 0 0 2px var(--field); }
-/* Цвета в одной строке с «Под тему». На телефоне восемь кружков не помещаются: они встают справа от кнопки в два ряда */
-.t-opts.co { display: grid; grid-template-columns: 128px repeat(4, minmax(0, 1fr)); align-items: center; gap: 6px 0; } .t-opts.co label:not([title]) { grid-row: span 2; width: 124px; margin: 0; padding: 0 12px; gap: 6px; white-space: nowrap; border-radius: 22px; justify-content: flex-start; }
-.t-opts.co label[title] { justify-self: center; width: min(44px, 100%); min-height: 0; aspect-ratio: 1; background: none; } .t-opts.co i { width: 30px; height: 30px; box-shadow: inset 0 0 0 1.5px #ffffff38; }
-@media (min-width: 480px) { .t-opts.co { grid-template-columns: 128px repeat(8, minmax(0, 48px)); } .t-opts.co label:not([title]) { grid-row: auto; } }
-.t-opts.n { gap: 0; padding: 4px; border: 1px solid var(--border); border-radius: 14px; background: var(--field); } .t-opts.n label { border: 0; border-radius: 10px; background: none; } .t-opts.n label:has(:checked) { background: #2e2e34; }
 
 /* Кнопки: в панели прямоугольная, на странице капсула со свечением, вторая – бирюзовый контур */
 .t-go { min-height: 52px; font-weight: 700; } .t-cta { min-height: 48px; padding: 0 24px; border-radius: 24px; font-weight: 600; box-shadow: 0 0 24px var(--glow); }
 .t-reqs button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 22px; color: var(--accent); font-size: 15px; font-weight: 600; } .t-reqs button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .t-tools button { width: 44px; height: 44px; } #undo, .t-big .t-view button { min-height: 44px; }
-
 
 /* Карточки */
 .t-steps li, .t-who li, .t-reqs article, .t-about > div, .t-text details { border-radius: 20px; background: var(--surface-2); transition: border-color .3s; } .t-text details { border-radius: 16px; }
@@ -56,51 +18,6 @@
 .t-tag { padding: 3px 8px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font: 500 11px/16px var(--mono); letter-spacing: .05em; text-transform: uppercase; }
 .t-dlg { border-radius: 24px; background: var(--panel); }
 
-/* Телефон: значок над словом, галочка в углу */
-@media (max-width: 480px) {
-  .t-opts.st { grid-template-columns: repeat(3, minmax(0, 1fr)); } .t-opts.sh { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .t-opts:is(.st, .sh) label { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 4px; font-size: 13px; text-align: center; } .t-opts.sh label { font-size: 15px; } .t-opts.sh svg { flex: none; }
-  .t-opts:is(.st, .sh) label:has(:checked)::after { position: absolute; inset: 6px 6px auto auto; margin: 0; box-shadow: none; }
-  .t-pre { gap: 6px; } .t-pre :is(b, small) { font-size: 12px; letter-spacing: -.02em; } .t-strip { gap: 12px; } .t-strip b { font-size: 15px; }
-}
-@media (max-width: 350px) { .t-opts.st, .t-pre { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t-form :is(.lab, legend) { letter-spacing: 0; } }
-/* Выбранный пример снимается: крестик на карточке и кнопка в форме */
-.t-strip button[aria-pressed=true]::after { content: ""; position: absolute; z-index: 2; right: 10px; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%230b0c0c' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m10 10 8 8m0-8-8 8'/%3E%3C/svg%3E"); }
-.t-col:first-child { position: relative; } .t-off { position: absolute; right: 0; top: -11px; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 600; } .t-off:hover { color: var(--accent-hover); }
-/* Выбранный цвет: кольцо и галочка на кружке */
-.t-opts.co label[title]:hover { border-color: #6a6a75; } .t-opts.co label[title]:has(:checked) { border: 2px solid var(--accent); }
-.t-opts.co label[title]:has(:checked)::after { content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 20px; border-radius: 50%; background: #0a0a0bd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.8 10.4 2.8 2.8 5.6-6'/%3E%3C/svg%3E"); }
-@media (max-width: 350px) { .t-opts.co i { width: 22px; height: 22px; } }
-.t-size legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-/* Заголовок уже называет группу, вторая подпись над плитками не нужна */
-.t-part + fieldset > legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-/* Столбцы формы вровень: слова напротив стилей, рисунок напротив цветов, низ на одной линии */
-@media (min-width: 1000px) {
-  .t-opts.st { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .t-opts.st label { min-height: 59px; }
-  .t-col:first-child { grid-template-rows: repeat(var(--rows), max-content) minmax(0, 1fr); }
-  .t-col:first-child > .t-f.wide:has(.t-prompt) { grid-template-rows: max-content minmax(0, 1fr); align-content: stretch; }
-  .t-prompt { display: flex; flex-direction: column; } .t-form .t-prompt textarea { flex: 1; resize: none; }
-}
-@media (min-width: 1000px) { .t-opts.sh, .t-pre { gap: 10px; } }
-/* Длинное поле выглядит как короткие, только на всю ширину */
-.t-col > label.t-f.long { grid-column: 1/-1; } .t-col > label.t-f.long textarea { min-height: 0; padding: 4px 0 9px; border: 0; background: none; outline: none; resize: none; }
-/* Если правый столбец короче левого, плитки размеров добирают разницу. Так низ совпадает в любой теме */
-@media (min-width: 1000px) {
-  .t-col:nth-child(2) { display: flex; flex-direction: column; } .t-size { flex: 1; display: grid; } .t-pre { grid-auto-rows: 1fr; } .t-pre button { align-content: center; }
-}
-/* Когда размеров всего четыре, ставим их два на два */
-.t-pre:not(:has(> :nth-child(5))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 1000px) { .t-form .t-prompt textarea { min-height: 84px; height: 84px; } }
-@media (max-width: 479px) { .t-pre small { letter-spacing: -.045em; word-spacing: -.12em; } }
-.t-opts.st span { padding: 0; } .t-opts.st img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Число вариантов: последний выбор перед кнопкой */
-.t-many { grid-column: 1/-1; display: grid; gap: 12px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line2); } .t-many .t-part { margin: 0; padding: 0; border: 0; }
-@media (min-width: 1000px) { .t-many { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 40px; } }
-@media (min-width: 1000px) and (max-width: 1239px) { .t-many { column-gap: 28px; } }
-/* Галочки поменьше, на картинке стиля – в самом углу */
-.t-opts:is(.st, .sh) label:has(:checked)::after, .t-opts.co label:not([title]):has(:checked)::after { width: 15px; height: 15px; background-size: cover; }
-.t-opts.co label[title]:has(:checked)::after { width: 15px; height: 15px; background-size: cover; }
-@media (min-width: 700px) { .t-opts.st label:has(:checked)::after { left: 43px; top: 42px; } }
 /* Подписи к значкам при наведении и при переходе с клавиатуры */
 .t-tools button { position: relative; } .t-tools button::after { content: attr(data-tip); position: absolute; z-index: 6; top: calc(100% + 2px); left: 0; padding: 6px 10px; border-radius: 8px; background: #f4f4f6; color: #111114; font-size: 13px; font-weight: 600; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s; }
 .t-tools button:focus-visible::after { opacity: 1; visibility: visible; } @media (hover: hover) { .t-tools button:hover::after { opacity: 1; visibility: visible; } }
